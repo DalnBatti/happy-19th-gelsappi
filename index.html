@@ -4,12 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy 19th Birthday, Gelsappi 🌷</title>
-
-  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Great Vibes (Calligraphy) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -33,6 +32,7 @@
           fontFamily: {
             serif: ['"Playfair Display"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            calligraphy: ['"Great Vibes"', 'cursive'],
           },
           boxShadow: {
             soft: '0 12px 35px -10px rgba(226, 109, 122, 0.18)',
@@ -145,6 +145,37 @@
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
     }
+
+    /* Centered Calligraphy Splash ("Inderjit") Animation */
+    @keyframes calligraphyReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.75) translateY(14px);
+      }
+      20% {
+        opacity: 1;
+        transform: scale(1.04) translateY(0);
+      }
+      72% {
+        opacity: 1;
+        transform: scale(1) translateY(-4px);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.08) translateY(-18px);
+      }
+    }
+
+    .calligraphy-splash-active {
+      animation: calligraphyReveal 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .calligraphy-glow {
+      text-shadow:
+        0 4px 24px rgba(255, 255, 255, 0.95),
+        0 0 40px rgba(253, 226, 228, 0.95),
+        0 6px 20px rgba(226, 109, 122, 0.45);
+    }
   </style>
 </head>
 <body class="min-h-screen relative selection:bg-blush selection:text-ink">
@@ -160,6 +191,17 @@
 
   <!-- Full-Screen Physics Confetti Canvas -->
   <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- Centered Calligraphy Splash Overlay ("Inderjit") -->
+  <div
+    id="calligraphySplash"
+    class="fixed inset-0 z-[60] pointer-events-none flex items-center justify-center px-4 opacity-0"
+    aria-hidden="true"
+  >
+    <span class="font-calligraphy calligraphy-glow text-6xl sm:text-8xl md:text-9xl text-tulip select-none tracking-wide">
+      Inderjit
+    </span>
+  </div>
 
   <!-- Minimal Top Header (Name Badge + Sound Toggle) -->
   <header class="relative z-20 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 flex items-center justify-between">
@@ -311,7 +353,7 @@
 
     <!-- Footer -->
     <footer class="mt-10 text-center text-xs sm:text-sm text-muted">
-      <p>Made with love & tulips for <span class="font-semibold text-ink">ijk (Gelsappi 🌷)</span> • By Meoww</p>
+      <p>Made with love & tulips for <span class="font-semibold text-ink">ijk (Gelsappi 🌷)</span> • Turning 19</p>
     </footer>
   </main>
 
@@ -391,9 +433,11 @@
 
       // Birthday Letter Content
       letter: {
-        heading: 'Gelsappi (ijk) 🌷',
+        heading: 'Dear Gelsappi (ijk) 🌷',
         paragraphs: [
-          'Cheers to your 19th! And .. .----. .-.. .-.. / .- .-.. .-- .- -.-- ... / .- -. -. --- -.-- / -.-- --- ..- / -.- -.-- .- / -.- .-. / .-.. . --. ..'
+          'Happy 19th Birthday! Tomorrow marks the beginning of your final teen year, and I hope it feels just as warm, bright, and wonderful as you make every day for the people around you.',
+          'May nineteen bring you spontaneous laughter, peaceful mornings, dreams that slowly turn into real plans, and a hundred new favorite memories worth keeping forever. Never lose that gentle spark and the kindness you carry wherever you go.',
+          'Celebrate big, eat extra cake, and soak in every single second—you deserve all the magic this year has waiting for you.'
         ],
         signoff: "Here's to your brightest year yet — Happy 19th! ✨"
       },
@@ -584,6 +628,26 @@
         spawnBurst(x, y, 42, Math.PI * 1.5, -Math.PI / 2, 5, 13);
       }
 
+      /* ---------- Automatic Confetti + Centered Calligraphy ("Inderjit") Splash ---------- */
+      let splashHideTimer = null;
+
+      function triggerCelebrationSplash() {
+        launchFullConfetti();
+
+        const splash = document.getElementById('calligraphySplash');
+        if (!splash) return;
+
+        splash.classList.remove('calligraphy-splash-active');
+        // Force reflow so the animation replays cleanly on every trigger
+        void splash.offsetWidth;
+        splash.classList.add('calligraphy-splash-active');
+
+        clearTimeout(splashHideTimer);
+        splashHideTimer = setTimeout(() => {
+          splash.classList.remove('calligraphy-splash-active');
+        }, 2150);
+      }
+
       function drawStar(ctx, r) {
         ctx.beginPath();
         for (let i = 0; i < 5; i++) {
@@ -625,7 +689,8 @@
           confettiCtx.fillStyle = p.color;
 
           if (p.shape === 'ribbon') {
-            confettiCtx.scale(1, Math.cos(p.tilt));
+            const scaleY = Math.cos(p.tilt);
+            confettiCtx.scale(1, scaleY);
             confettiCtx.fillRect(-p.size / 2, -p.size * 0.9, p.size, p.size * 1.8);
           } else if (p.shape === 'star') {
             drawStar(confettiCtx, p.size * 0.75);
@@ -649,7 +714,22 @@
         }
       }
 
-      /* ---------- Floating Tulip Petals ---------- */
+      /* ---------- Background Photo Loader with Gradient Fallback ---------- */
+      function applyBackgroundPhoto() {
+        const layer = document.getElementById('bgPhotoLayer');
+        if (!layer || !BIRTHDAY_CONFIG.backgroundImage) return;
+
+        const img = new Image();
+        img.onload = () => {
+          layer.style.backgroundImage = `url('${BIRTHDAY_CONFIG.backgroundImage}')`;
+        };
+        img.onerror = () => {
+          // Keeps the soft pastel tulip gradient fallback defined in CSS
+        };
+        img.src = BIRTHDAY_CONFIG.backgroundImage;
+      }
+
+      /* ---------- Drifting Tulip Petals ---------- */
       function initFloatingPetals() {
         const container = document.getElementById('petalsContainer');
         const petalColors = ['#F9C6CC', '#FDE2E4', '#E26D7A', '#F7D5D9'];
@@ -681,7 +761,7 @@
         }
       }
 
-      /* ---------- Live Countdown ---------- */
+      /* ---------- Live Countdown to Midnight ---------- */
       function pad2(n) {
         return String(Math.max(0, n)).padStart(2, '0');
       }
@@ -695,9 +775,10 @@
         if (diff <= 0) {
           countdownView.classList.add('hidden');
           midnightView.classList.remove('hidden');
+
           if (!midnightTriggered) {
             midnightTriggered = true;
-            launchFullConfetti();
+            triggerCelebrationSplash();
           }
           return;
         }
@@ -716,11 +797,11 @@
         document.getElementById('cdSeconds').textContent = pad2(seconds);
       }
 
-      /* ---------- Graceful Fallback SVG Artworks ---------- */
-      function getFallbackSvgArtwork(artKey) {
+      /* ---------- Graceful Fallback SVG Artwork (if local photo isn't found) ---------- */
+      function getDefaultSvgArtwork(artKey) {
         if (artKey === 'goldenPicnic') {
           return `
-            <svg viewBox="0 0 400 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 400 320" class="w-72 sm:w-80 h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="sunsetGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#FDE2E4"/>
@@ -736,9 +817,10 @@
             </svg>
           `;
         }
+
         if (artKey === 'birthdayCake') {
           return `
-            <svg viewBox="0 0 400 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 400 320" class="w-72 sm:w-80 h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
               <rect width="400" height="320" fill="#FFF4F5"/>
               <circle cx="200" cy="160" r="120" fill="#FDE2E4" opacity="0.6"/>
               <ellipse cx="200" cy="245" rx="108" ry="18" fill="#E9D5D8"/>
@@ -754,8 +836,9 @@
             </svg>
           `;
         }
+
         return `
-          <svg viewBox="0 0 400 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 400 320" class="w-72 sm:w-80 h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
             <rect width="400" height="320" fill="#FFF6F0"/>
             <circle cx="200" cy="150" r="115" fill="#FDE2E4" opacity="0.55"/>
             <path d="M200 260 Q198 180 200 120" stroke="#5E8C71" stroke-width="6" stroke-linecap="round" fill="none"/>
@@ -764,6 +847,7 @@
             <path d="M196 225 Q150 210 142 178 Q175 186 196 225 Z" fill="#77A388"/>
             <path d="M204 225 Q250 210 258 178 Q225 186 204 225 Z" fill="#5E8C71"/>
             <path d="M174 122 C174 82 226 82 226 122 C226 144 174 144 174 122 Z" fill="#E26D7A"/>
+            <path d="M188 122 C188 86 212 86 212 122 Z" fill="#F28F9B"/>
             <g transform="translate(148,136) rotate(-18)">
               <path d="M-20 0 C-20 -34 20 -34 20 0 C20 18 -20 18 -20 0 Z" fill="#F497A3"/>
             </g>
@@ -776,7 +860,7 @@
         `;
       }
 
-      /* ---------- Render Gift Boxes ---------- */
+      /* ---------- Render 4 Interactive Gift Boxes ---------- */
       function renderGiftSvg(palette) {
         return `
           <svg viewBox="0 0 180 165" class="w-36 h-32 sm:w-40 sm:h-36 mx-auto overflow-visible" xmlns="http://www.w3.org/2000/svg">
@@ -811,6 +895,7 @@
           card.className = `gift-card group relative text-left bg-white/85 hover:bg-white backdrop-blur-sm border border-blush/90 rounded-3xl p-5 shadow-soft hover:shadow-card transition-all duration-300 hover:-translate-y-1.5 flex flex-col items-center focus:outline-none focus:ring-2 focus:ring-tulip/50 ${
             isOpened ? 'is-opened' : ''
           }`;
+          card.dataset.id = gift.id;
 
           const statusPill = isOpened
             ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sageLight text-sage">Opened 🌷</span>`
@@ -829,80 +914,36 @@
             </div>
           `;
 
-          card.addEventListener('click', () => {
-            const rect = card.getBoundingClientRect();
-            card.classList.add('is-opening');
-            launchMiniConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
-
-            setTimeout(() => {
-              openedGiftIds.add(gift.id);
-              renderGiftsGrid();
-              openGiftModal(gift);
-            }, 320);
-          });
-
+          card.addEventListener('click', () => handleGiftClick(gift, card));
           grid.appendChild(card);
         });
       }
 
-      /* ---------- Gift Modal + Graceful Video/Photo Fallbacks ---------- */
-      let reelAnimId = null;
+      function handleGiftClick(gift, cardEl) {
+        const rect = cardEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
 
-      function stopReelAnimation() {
-        if (reelAnimId) {
-          cancelAnimationFrame(reelAnimId);
-          reelAnimId = null;
-        }
+        cardEl.classList.add('is-opening');
+        launchMiniConfetti(cx, cy);
+
+        setTimeout(() => {
+          openedGiftIds.add(gift.id);
+          renderGiftsGrid();
+          openGiftModal(gift);
+        }, 300);
       }
 
-      function renderFallbackVideoReel(container) {
-        container.innerHTML = `
-          <div class="relative rounded-xl overflow-hidden bg-cream border border-blush/60">
-            <canvas id="birthdayReelCanvas" width="480" height="300" class="w-full h-auto block"></canvas>
-          </div>
-        `;
-        const canvas = document.getElementById('birthdayReelCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        const DURATION = 8000;
-        let startTs = performance.now();
-
-        function drawFrame(ts) {
-          const t = ((ts - startTs) % DURATION) / DURATION;
-          const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-          grad.addColorStop(0, '#FFF5F6');
-          grad.addColorStop(0.5, '#FDE2E4');
-          grad.addColorStop(1, '#E7F1EB');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          ctx.textAlign = 'center';
-          if (t < 0.5) {
-            ctx.fillStyle = '#5E8C71';
-            ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText('NOVEMBER 29, 2026', 240, 115);
-            ctx.fillStyle = '#3A2A2D';
-            ctx.font = 'italic 700 32px "Playfair Display", serif';
-            ctx.fillText('Happy 19th Birthday', 240, 158);
-            ctx.fillStyle = '#E26D7A';
-            ctx.font = '700 28px "Playfair Display", serif';
-            ctx.fillText('Gelsappi 🌷', 240, 196);
-          } else {
-            ctx.fillStyle = '#E26D7A';
-            ctx.font = '700 68px "Playfair Display", serif';
-            ctx.fillText('19', 240, 152);
-            ctx.fillStyle = '#3A2A2D';
-            ctx.font = '500 15px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText('Wishing ijk endless joy, laughter & blooms ✨', 240, 205);
-          }
-          reelAnimId = requestAnimationFrame(drawFrame);
-        }
-        reelAnimId = requestAnimationFrame(drawFrame);
+      /* ---------- Gift Modal + Auto-Fit Polaroid + Photo #3 Rating Slider ---------- */
+      function getRatingMessage(val) {
+        const n = parseFloat(val);
+        if (n >= 10) return '10/10 Absolute Perfection! ✨🌷';
+        if (n >= 9.8) return 'Iconic hair energy!! 💫';
+        if (n >= 9.5) return 'Effortlessly gorgeous 💕';
+        return 'Already way above 9/10! 🌸';
       }
 
       function openGiftModal(gift) {
-        stopReelAnimation();
-
         const modal = document.getElementById('giftModal');
         const card = document.getElementById('giftModalCard');
         const badge = document.getElementById('modalBadge');
@@ -912,120 +953,82 @@
         badge.textContent = gift.type === 'video' ? '🎥 Video' : '📸 Photo';
         title.textContent = gift.title;
 
-        const hasText = Boolean((gift.caption && gift.caption.trim()) || (gift.dateTag && gift.dateTag.trim()));
-        const showSlider = Boolean(gift.hasRatingSlider);
-
-        if (gift.type === 'photo') {
-          body.innerHTML = `
-            <div class="w-fit max-w-full bg-white p-3 ${hasText ? 'pb-6' : ''} rounded-2xl shadow-polaroid border border-blush/70 transform -rotate-1 hover:rotate-0 transition-transform duration-300">
-              <div id="photoFrameWrap" class="rounded-xl overflow-hidden bg-cream border border-blush/50 flex items-center justify-center">
-                <img
-                  id="modalPhotoImg"
-                  src="${escapeHtml(gift.src)}"
-                  alt="${escapeHtml(gift.title)}"
-                  class="block w-auto h-auto max-w-full ${showSlider ? 'max-h-[48vh]' : 'max-h-[65vh]'} object-contain"
-                />
+        const sliderMarkup = gift.hasRatingSlider
+          ? `
+            <div class="mt-5 w-full max-w-sm bg-cream/95 border border-blush rounded-2xl p-4 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-sage">Rate It ✨</span>
+                <span id="hairRatingValue" class="font-serif text-xl font-bold text-tulip">9.5 / 10</span>
               </div>
-              ${hasText ? `
-                <div class="mt-4 px-1 text-center">
-                  ${gift.caption ? `<p class="font-serif italic text-base sm:text-lg text-ink leading-snug">"${escapeHtml(gift.caption)}"</p>` : ''}
-                  ${gift.dateTag ? `<span class="inline-block mt-2.5 px-3 py-0.5 rounded-full bg-cream border border-blush text-[11px] font-semibold tracking-wider uppercase text-muted">${escapeHtml(gift.dateTag)}</span>` : ''}
-                </div>
-              ` : ''}
+              <input
+                id="hairRatingSlider"
+                type="range"
+                min="9.1"
+                max="10"
+                step="0.1"
+                value="9.5"
+                class="w-full accent-[#E26D7A] cursor-pointer"
+                aria-label="Rating slider from 9.1 to 10"
+              />
+              <div class="flex justify-between text-[11px] font-semibold text-muted mt-1 px-0.5">
+                <span>9.1</span>
+                <span>9.4</span>
+                <span>9.7</span>
+                <span>10</span>
+              </div>
+              <p id="hairRatingMsg" class="text-center text-xs font-semibold text-ink mt-2.5">
+                Effortlessly gorgeous 💕
+              </p>
             </div>
-            ${showSlider ? `
-              <div class="w-full max-w-sm mt-5 bg-cream/90 border border-blush rounded-2xl p-4 shadow-sm">
-                <div class="flex items-center justify-between mb-2">
-                  <label for="hairRatingSlider" class="text-xs font-bold uppercase tracking-wider text-muted">Rate It ✨</label>
-                  <span id="hairRatingValue" class="font-serif text-xl font-bold text-tulip">9.1 / 10</span>
-                </div>
-                <input
-                  id="hairRatingSlider"
-                  type="range"
-                  min="9.1"
-                  max="10"
-                  step="0.1"
-                  value="9.1"
-                  class="w-full h-2.5 bg-blush rounded-full appearance-none cursor-pointer accent-tulip"
-                />
-                <div class="flex justify-between text-[10px] font-semibold text-muted mt-1.5 px-0.5">
-                  <span>9.1</span>
-                  <span>9.4</span>
-                  <span>9.7</span>
-                  <span>10 👑</span>
-                </div>
-                <p id="hairRatingNote" class="text-center text-xs font-medium text-sage mt-2.5">Already iconic ✨</p>
-              </div>
-            ` : ''}
-          `;
+          `
+          : '';
 
-          if (showSlider) {
-            const slider = document.getElementById('hairRatingSlider');
-            const valEl = document.getElementById('hairRatingValue');
-            const noteEl = document.getElementById('hairRatingNote');
-            let celebratedTen = false;
+        body.innerHTML = `
+          <div class="w-fit max-w-full bg-white p-3 rounded-2xl shadow-polaroid border border-blush/70">
+            <div id="modalPhotoWrap" class="rounded-xl overflow-hidden bg-cream border border-blush/50 flex items-center justify-center">
+              <img
+                id="modalPhotoImg"
+                src="${escapeHtml(gift.src)}"
+                alt="${escapeHtml(gift.title)}"
+                class="block max-h-[65vh] max-w-full w-auto h-auto object-contain rounded-xl"
+              />
+            </div>
+          </div>
+          ${sliderMarkup}
+        `;
 
-            const updateRatingDisplay = () => {
-              const val = parseFloat(slider.value);
-              const formatted = val >= 10 ? '10' : val.toFixed(1);
-              valEl.textContent = `${formatted} / 10`;
+        // Fallback SVG artwork if local image isn't available yet
+        const photoImg = document.getElementById('modalPhotoImg');
+        const photoWrap = document.getElementById('modalPhotoWrap');
+        if (photoImg && photoWrap) {
+          photoImg.addEventListener('error', () => {
+            photoWrap.innerHTML = getDefaultSvgArtwork(gift.defaultArt);
+          });
+        }
 
-              if (val >= 10) {
-                noteEl.textContent = '10/10 — Literal Perfection!! 👑🎉';
-                if (!celebratedTen) {
-                  celebratedTen = true;
-                  const rect = slider.getBoundingClientRect();
-                  launchMiniConfetti(rect.left + rect.width / 2, rect.top);
-                }
-              } else if (val >= 9.8) {
-                noteEl.textContent = 'Almost flawless 🌷';
-                celebratedTen = false;
-              } else if (val >= 9.5) {
-                noteEl.textContent = 'Main character energy 💁‍♀️';
-                celebratedTen = false;
-              } else {
-                noteEl.textContent = 'Already iconic ✨';
-                celebratedTen = false;
+        // Wire up custom rating slider for Gift #03
+        if (gift.hasRatingSlider) {
+          const slider = document.getElementById('hairRatingSlider');
+          const valueEl = document.getElementById('hairRatingValue');
+          const msgEl = document.getElementById('hairRatingMsg');
+          let lastWasTen = false;
+
+          if (slider && valueEl && msgEl) {
+            slider.addEventListener('input', (e) => {
+              const num = parseFloat(e.target.value);
+              const formatted = num >= 10 ? '10' : num.toFixed(1);
+              valueEl.textContent = `${formatted} / 10`;
+              msgEl.textContent = getRatingMessage(num);
+
+              if (num >= 10 && !lastWasTen) {
+                lastWasTen = true;
+                const rect = slider.getBoundingClientRect();
+                launchMiniConfetti(rect.left + rect.width * 0.9, rect.top);
+              } else if (num < 10) {
+                lastWasTen = false;
               }
-            };
-
-            slider.addEventListener('input', updateRatingDisplay);
+            });
           }
-
-          const imgEl = document.getElementById('modalPhotoImg');
-          imgEl.addEventListener('error', () => {
-            const wrap = document.getElementById('photoFrameWrap');
-            if (wrap) {
-              wrap.className = 'w-72 sm:w-80 aspect-[4/3] rounded-xl overflow-hidden bg-cream border border-blush/50';
-              wrap.innerHTML = getFallbackSvgArtwork(gift.defaultArt);
-            }
-          });
-        } else {
-          body.innerHTML = `
-            <div class="w-fit max-w-full bg-white p-3 rounded-2xl shadow-polaroid border border-blush/70">
-              <div id="videoFrameWrap" class="w-full flex items-center justify-center">
-                <video
-                  id="modalVideoEl"
-                  src="${escapeHtml(gift.src)}"
-                  controls
-                  playsinline
-                  class="block max-w-full max-h-[65vh] rounded-xl bg-ink/90 object-contain"
-                ></video>
-              </div>
-              ${hasText ? `
-                <div class="mt-4 px-2 pb-1 text-center">
-                  ${gift.caption ? `<p class="font-serif italic text-base text-ink">"${escapeHtml(gift.caption)}"</p>` : ''}
-                  ${gift.dateTag ? `<span class="inline-block mt-2 px-3 py-0.5 rounded-full bg-cream border border-blush text-[11px] font-semibold tracking-wider uppercase text-muted">${escapeHtml(gift.dateTag)}</span>` : ''}
-                </div>
-              ` : ''}
-            </div>
-          `;
-
-          const vidEl = document.getElementById('modalVideoEl');
-          vidEl.addEventListener('error', () => {
-            const wrap = document.getElementById('videoFrameWrap');
-            if (wrap) renderFallbackVideoReel(wrap);
-          });
         }
 
         modal.classList.remove('hidden');
@@ -1034,13 +1037,16 @@
           card.classList.remove('scale-95', 'opacity-0');
           card.classList.add('scale-100', 'opacity-100');
         });
+
+        // Automatic confetti + "Inderjit" calligraphy when opening a photo
+        triggerCelebrationSplash();
       }
 
       function closeGiftModal() {
-        stopReelAnimation();
         const modal = document.getElementById('giftModal');
-        const card = document.getElementById('giftModalCard');
+        if (modal.classList.contains('hidden')) return;
 
+        const card = document.getElementById('giftModalCard');
         const vid = modal.querySelector('video');
         if (vid) vid.pause();
 
@@ -1050,6 +1056,9 @@
           modal.classList.add('hidden');
           modal.classList.remove('flex');
         }, 200);
+
+        // Automatic confetti + "Inderjit" calligraphy when exiting a photo
+        triggerCelebrationSplash();
       }
 
       /* ---------- Render Birthday Letter ---------- */
@@ -1058,42 +1067,36 @@
         document.getElementById('letterSignoff').textContent = BIRTHDAY_CONFIG.letter.signoff;
 
         const bodyEl = document.getElementById('letterBody');
-        bodyEl.innerHTML = BIRTHDAY_CONFIG.letter.paragraphs
-          .map((p) => `<p>${escapeHtml(p)}</p>`)
-          .join('');
+        bodyEl.innerHTML = '';
+        BIRTHDAY_CONFIG.letter.paragraphs.forEach((text) => {
+          const p = document.createElement('p');
+          p.textContent = text;
+          bodyEl.appendChild(p);
+        });
       }
 
-      /* ---------- Apply Background Photo with Graceful Fallback ---------- */
-      function applyBackgroundPhoto() {
-        const bgLayer = document.getElementById('bgPhotoLayer');
-        if (!bgLayer || !BIRTHDAY_CONFIG.backgroundImage) return;
-
-        const img = new Image();
-        img.onload = () => {
-          bgLayer.style.backgroundImage = `url('${BIRTHDAY_CONFIG.backgroundImage}')`;
-        };
-        img.src = BIRTHDAY_CONFIG.backgroundImage;
-      }
-
-      /* ---------- Initialize ---------- */
+      /* ---------- Initialization & Event Listeners ---------- */
       function init() {
         applyBackgroundPhoto();
         initFloatingPetals();
-        renderLetter();
         renderGiftsGrid();
+        renderLetter();
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
+        // Confetti triggers
         document.getElementById('heroConfettiBtn').addEventListener('click', launchFullConfetti);
         document.getElementById('floatingConfettiBtn').addEventListener('click', launchFullConfetti);
         document.getElementById('modalConfettiBtn').addEventListener('click', launchFullConfetti);
 
+        // Sound toggle
         document.getElementById('soundToggleBtn').addEventListener('click', () => {
           soundEnabled = !soundEnabled;
           document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
           document.getElementById('soundLabel').textContent = soundEnabled ? 'Sound On' : 'Muted';
         });
 
+        // Modal close listeners
         document.getElementById('closeModalBtn').addEventListener('click', closeGiftModal);
         document.getElementById('giftModal').addEventListener('click', (e) => {
           if (e.target.id === 'giftModal') closeGiftModal();
@@ -1101,6 +1104,11 @@
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') closeGiftModal();
         });
+
+        // Automatic confetti + "Inderjit" calligraphy on website launch
+        setTimeout(() => {
+          triggerCelebrationSplash();
+        }, 350);
       }
 
       window.addEventListener('DOMContentLoaded', init);
