@@ -45,7 +45,6 @@
   </script>
 
   <style>
-    /* Smooth scrolling and subtle editorial styling */
     html {
       scroll-behavior: smooth;
     }
@@ -57,7 +56,7 @@
       overflow-x: hidden;
     }
 
-    /* Floating Tulip Petal Animations */
+    /* Drifting Tulip Petals Animation */
     @keyframes petalDrift {
       0% {
         transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.9);
@@ -88,8 +87,8 @@
     /* Gift Box Hover Wiggle & Lid Opening Animations */
     @keyframes gentleWiggle {
       0%, 100% { transform: rotate(0deg) translateY(0); }
-      25% { transform: rotate(-2.5deg) translateY(-4px); }
-      75% { transform: rotate(2.5deg) translateY(-4px); }
+      25% { transform: rotate(-2.8deg) translateY(-4px); }
+      75% { transform: rotate(2.8deg) translateY(-4px); }
     }
 
     .gift-card:hover .gift-box-wrap {
@@ -97,7 +96,7 @@
     }
 
     .gift-lid {
-      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
       transform-origin: left bottom;
     }
 
@@ -109,7 +108,7 @@
       transform: translateY(-10px) rotate(-11deg);
     }
 
-    /* Subtle pulse glow for Midnight Celebration */
+    /* Soft Pulse for Primary Confetti CTA */
     @keyframes softPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(226, 109, 122, 0.35); }
       50% { box-shadow: 0 0 0 14px rgba(226, 109, 122, 0); }
@@ -119,98 +118,90 @@
       animation: softPulse 2.4s infinite;
     }
 
-    /* Glassmorphism Scrollbar for Drawer */
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(226, 109, 122, 0.3);
-      border-radius: 9999px;
-    }
-
-    /* Subtle paper texture lines for Birthday Note */
+    /* Subtle Paper Dot Texture for Birthday Letter */
     .letter-paper {
       background-image: radial-gradient(rgba(226, 109, 122, 0.08) 1px, transparent 1px);
       background-size: 22px 22px;
+    }
+
+    /* Full-Screen Background Photo + Dreamy Tulip Gradient Fallback */
+    .bg-photo-layer {
+      background-color: #FFF9F5;
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(253, 226, 228, 0.9) 0%, transparent 48%),
+        radial-gradient(circle at 82% 30%, rgba(231, 241, 235, 0.9) 0%, transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(254, 243, 199, 0.75) 0%, transparent 52%),
+        linear-gradient(135deg, #FFF9F5 0%, #FDECEF 50%, #F3F8F5 100%);
+      background-size: cover;
+      background-position: 46% 54%;
+      background-repeat: no-repeat;
+      transform: scale(1.18);
+      transition: opacity 0.6s ease;
+    }
+
+    /* Light, Balanced Blush-Cream Veil for Crisp Legibility Over the Photo */
+    .bg-veil-layer {
+      background: rgba(255, 245, 248, 0.52);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
     }
   </style>
 </head>
 <body class="min-h-screen relative selection:bg-blush selection:text-ink">
 
-  <!-- Background Soft Ambient Blobs -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-    <div class="absolute -top-24 -left-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-blush/60 blur-3xl"></div>
-    <div class="absolute top-1/3 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-sageLight/70 blur-3xl"></div>
-    <div class="absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-amber-100/50 blur-3xl"></div>
+  <!-- Full-Screen Fixed Background Photo (Overflow Hidden to Crop Screenshot Borders) & Dreamy Veil -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+    <div id="bgPhotoLayer" class="bg-photo-layer w-full h-full"></div>
   </div>
+  <div class="bg-veil-layer fixed inset-0 pointer-events-none z-0" aria-hidden="true"></div>
 
-  <!-- Floating Tulip Petals Container -->
+  <!-- Drifting Tulip Petals Container -->
   <div id="petalsContainer" class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true"></div>
 
   <!-- Full-Screen Physics Confetti Canvas -->
   <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
 
-  <!-- Top Navigation Bar (Discreet Sound & Customize Controls) -->
+  <!-- Minimal Top Header (Name Badge + Sound Toggle) -->
   <header class="relative z-20 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 flex items-center justify-between">
     <div class="flex items-center gap-2 text-sm font-medium text-muted">
-      <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/80 border border-blush shadow-sm text-base">🌷</span>
-      <span class="hidden sm:inline tracking-wide">For <strong class="text-ink font-semibold">ijk</strong> • Nov 29, 2026</span>
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/85 border border-blush shadow-sm text-base">🌷</span>
+      <span class="tracking-wide">For <strong class="text-ink font-semibold">ijk</strong> • Nov 29, 2026</span>
     </div>
 
-    <div class="flex items-center gap-2.5">
-      <!-- Sound Toggle Button -->
-      <button
-        id="soundToggleBtn"
-        type="button"
-        title="Toggle celebratory chime sound"
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/85 hover:bg-white border border-blush/80 text-xs sm:text-sm font-medium text-ink shadow-sm transition-all active:scale-95"
-      >
-        <span id="soundIcon" aria-hidden="true">🔊</span>
-        <span id="soundLabel" class="hidden sm:inline">Sound On</span>
-      </button>
-
-      <!-- Discreet Customize Drawer Button -->
-      <button
-        id="openCustomizeBtn"
-        type="button"
-        title="Customize photos, videos, and note"
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/85 hover:bg-white border border-blush/80 text-xs sm:text-sm font-medium text-ink shadow-sm transition-all active:scale-95"
-      >
-        <svg class="w-4 h-4 text-tulip" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-        </svg>
-        <span>Customize</span>
-      </button>
-    </div>
+    <button
+      id="soundToggleBtn"
+      type="button"
+      title="Mute or unmute celebration chimes"
+      aria-label="Toggle sound"
+      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/85 hover:bg-white border border-blush/80 text-xs sm:text-sm font-medium text-ink shadow-sm transition-all active:scale-95"
+    >
+      <span id="soundIcon" aria-hidden="true">🔊</span>
+      <span id="soundLabel" class="hidden sm:inline">Sound On</span>
+    </button>
   </header>
 
   <!-- Main Content -->
   <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 pb-24">
 
-    <!-- ==================== HERO SECTION ==================== -->
+    <!-- ==================== HERO & LIVE COUNTDOWN ==================== -->
     <section class="pt-10 sm:pt-14 pb-12 text-center flex flex-col items-center">
-      <!-- Top Pill Badge -->
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-blush shadow-sm mb-6">
         <span class="w-2 h-2 rounded-full bg-tulip animate-pulse"></span>
         <span class="text-xs font-bold tracking-[0.2em] uppercase text-tulip">TURNING 19 • FOR ijk</span>
       </div>
 
-      <!-- Main Editorial Headline -->
       <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-ink leading-[1.12] tracking-tight max-w-3xl">
         Happy 19th Birthday,
         <span class="block italic text-tulip mt-1">Gelsappi 🌷</span>
       </h1>
 
       <p class="mt-5 text-base sm:text-lg text-muted max-w-xl leading-relaxed">
-        Counting down the moments to your brand-new chapter of nineteen—filled with warm memories, little surprises, and endless reasons to smile.
+        A little corner of the internet made just for your 19th—filled with memories, surprises, and endless reasons to smile.
       </p>
 
-      <!-- Live Countdown Card -->
+      <!-- Live Countdown Card (Auto-transitions at Nov 29, 2026 00:00:00) -->
       <div class="mt-8 w-full max-w-2xl bg-white/80 backdrop-blur-md border border-blush rounded-3xl p-5 sm:p-7 shadow-soft transition-all">
-        <!-- Countdown Mode View -->
+        <!-- Pre-Midnight Countdown View -->
         <div id="countdownView">
           <div class="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-sage mb-4">
             <span>Countdown to November 29, 2026 • Midnight</span>
@@ -236,31 +227,19 @@
           </div>
         </div>
 
-        <!-- Midnight Celebration State (Hidden until Midnight or Preview Toggle) -->
+        <!-- Automatic Midnight Celebration Mode -->
         <div id="midnightView" class="hidden py-3">
           <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-blush/60 text-3xl mb-3">🎂</div>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-tulip italic">
-            It's Officially Your 19th Birthday! 🌷✨
+            Happy 19th Birthday, Gelsappi! 🌷
           </h2>
           <p class="text-sm sm:text-base text-muted mt-2 max-w-md mx-auto">
-            Welcome to 19, Gelsappi! Make a wish, launch some confetti, and unwrap all your surprises below.
+            It's officially your day! Make a wish, launch some confetti, and unwrap all your surprises below.
           </p>
-        </div>
-
-        <!-- Subtle Preview Midnight Mode Toggle -->
-        <div class="mt-4 pt-3 border-t border-blush/50 flex justify-center">
-          <button
-            id="toggleMidnightBtn"
-            type="button"
-            class="text-xs font-medium text-muted hover:text-tulip transition-colors inline-flex items-center gap-1.5 px-3 py-1 rounded-full hover:bg-blush/30"
-          >
-            <span>✨</span>
-            <span id="toggleMidnightText">Preview Midnight Mode</span>
-          </button>
         </div>
       </div>
 
-      <!-- Primary Hero Confetti CTA -->
+      <!-- Hero Action Buttons -->
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
         <button
           id="heroConfettiBtn"
@@ -275,36 +254,33 @@
           href="#gifts-section"
           class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/90 hover:bg-white border border-blush text-ink font-semibold text-base shadow-sm transition-all hover:-translate-y-0.5"
         >
-          <span>Unwrap Gifts</span>
+          <span>Tap to Unwrap</span>
           <span class="text-tulip">↓</span>
         </a>
       </div>
     </section>
 
-    <!-- ==================== INTERACTIVE GIFT BOXES SECTION ==================== -->
+    <!-- ==================== 4 CLICKABLE GIFT BOXES ==================== -->
     <section id="gifts-section" class="pt-10 pb-14">
       <div class="text-center mb-10">
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-sage">Little Surprises</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-2">
-          Tap to Unwrap Your Surprises
+          Tap to Unwrap
         </h2>
         <p class="text-sm sm:text-base text-muted mt-2 max-w-lg mx-auto">
-          Each box holds a special photo or birthday video picked just for you. Click any gift to open it—and revisit anytime!
+          Click any gift box to open it and reveal a photo or video picked just for you.
         </p>
       </div>
 
-      <!-- Dynamic Gift Grid -->
       <div id="giftsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Gift cards rendered via JavaScript -->
+        <!-- Gift boxes are rendered dynamically from BIRTHDAY_CONFIG -->
       </div>
     </section>
 
-    <!-- ==================== HEARTFELT BIRTHDAY NOTE CARD ==================== -->
-    <section id="note-section" class="pt-6 pb-8">
-      <div class="max-w-3xl mx-auto relative">
-        <!-- Decorative Gold & Tulip Corner Badge -->
-        <div class="bg-white/95 letter-paper border border-blush rounded-[2rem] p-7 sm:p-12 shadow-card relative overflow-hidden">
-          <!-- Soft corner accent -->
+    <!-- ==================== HEARTFELT BIRTHDAY LETTER ==================== -->
+    <section id="letter-section" class="pt-6 pb-8">
+      <div class="max-w-3xl mx-auto">
+        <div class="bg-white/90 backdrop-blur-md letter-paper border border-blush rounded-[2rem] p-7 sm:p-12 shadow-card relative overflow-hidden">
           <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-blush/50 to-transparent rounded-bl-full pointer-events-none"></div>
           <div class="absolute bottom-0 left-0 w-28 h-28 bg-gradient-to-tr from-sageLight/60 to-transparent rounded-tr-full pointer-events-none"></div>
 
@@ -316,20 +292,14 @@
               <span class="text-xs font-medium text-muted tracking-wide">November 29, 2026</span>
             </div>
 
-            <h3 id="noteHeadingDisplay" class="font-serif text-2xl sm:text-3xl italic font-bold text-ink mb-5">
-              Dear Gelsappi (ijk) 🌷
-            </h3>
+            <h3 id="letterHeading" class="font-serif text-2xl sm:text-3xl italic font-bold text-ink mb-5"></h3>
 
-            <div id="noteBodyDisplay" class="space-y-4 text-base sm:text-lg text-ink/85 leading-relaxed whitespace-pre-line">
-              <!-- Populated from state -->
+            <div id="letterBody" class="space-y-4 text-base sm:text-lg text-ink/85 leading-relaxed">
+              <!-- Paragraphs populated from BIRTHDAY_CONFIG -->
             </div>
 
             <div class="mt-8 pt-6 border-t border-blush/70 flex items-center justify-between flex-wrap gap-4">
-              <div>
-                <p id="noteSignoffDisplay" class="font-serif italic text-xl text-tulip font-semibold">
-                  Here's to your brightest year yet — Happy 19th! ✨
-                </p>
-              </div>
+              <p id="letterSignoff" class="font-serif italic text-xl text-tulip font-semibold"></p>
               <div class="flex items-center gap-1 text-xl" aria-hidden="true">
                 <span>🌷</span><span>✨</span><span>🎂</span>
               </div>
@@ -345,7 +315,7 @@
     </footer>
   </main>
 
-  <!-- ==================== FLOATING MINI CONFETTI BUTTON ==================== -->
+  <!-- Floating Bottom-Right Confetti Button -->
   <button
     id="floatingConfettiBtn"
     type="button"
@@ -356,7 +326,7 @@
     🎉
   </button>
 
-  <!-- ==================== GLASSMORPHISM GIFT LIGHTBOX MODAL ==================== -->
+  <!-- ==================== GIFT LIGHTBOX MODAL ==================== -->
   <div
     id="giftModal"
     class="fixed inset-0 z-40 hidden items-center justify-center p-4 sm:p-6 bg-ink/45 backdrop-blur-md transition-opacity"
@@ -368,7 +338,7 @@
       id="giftModalCard"
       class="relative w-full max-w-xl bg-white/95 backdrop-blur-xl border border-blush rounded-3xl shadow-2xl overflow-hidden transform transition-all scale-95 opacity-0 max-h-[92vh] flex flex-col"
     >
-      <!-- Modal Top Bar -->
+      <!-- Modal Header -->
       <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-blush/60 bg-cream/70">
         <div class="flex items-center gap-2.5 min-w-0">
           <span id="modalBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blush text-tulip shrink-0">Photo</span>
@@ -384,9 +354,9 @@
         </button>
       </div>
 
-      <!-- Modal Content Body -->
-      <div id="modalBody" class="p-5 sm:p-7 overflow-y-auto custom-scroll flex-1 flex flex-col items-center">
-        <!-- Dynamically populated with Polaroid Photo or Video Player -->
+      <!-- Modal Content -->
+      <div id="modalBody" class="p-5 sm:p-7 overflow-y-auto flex-1 flex flex-col items-center">
+        <!-- Populated dynamically with photo/video or graceful fallback -->
       </div>
 
       <!-- Modal Footer -->
@@ -403,286 +373,105 @@
     </div>
   </div>
 
-  <!-- ==================== DISCREET CUSTOMIZE SLIDE-OVER DRAWER ==================== -->
-  <div
-    id="customizeBackdrop"
-    class="fixed inset-0 z-40 hidden bg-ink/35 backdrop-blur-sm transition-opacity"
-  ></div>
-
-  <aside
-    id="customizeDrawer"
-    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream border-l border-blush shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
-    aria-label="Customize Birthday Website"
-  >
-    <!-- Drawer Header -->
-    <div class="px-6 py-5 bg-white/90 border-b border-blush flex items-center justify-between">
-      <div>
-        <h2 class="font-serif text-xl font-bold text-ink">Customize Surprises 🌷</h2>
-        <p class="text-xs text-muted mt-0.5">Upload real photos/videos & personalize the letter</p>
-      </div>
-      <button
-        id="closeCustomizeBtn"
-        type="button"
-        aria-label="Close customize panel"
-        class="w-9 h-9 rounded-full bg-cream hover:bg-blush/60 text-ink flex items-center justify-center transition-colors border border-blush/70"
-      >
-        ✕
-      </button>
-    </div>
-
-    <!-- Drawer Tabs -->
-    <div class="px-6 pt-3 bg-white/60 border-b border-blush/70 flex gap-2">
-      <button
-        id="tabGiftsBtn"
-        type="button"
-        class="pb-2.5 px-3 text-sm font-semibold border-b-2 border-tulip text-tulip transition-colors"
-      >
-        Gift Boxes
-      </button>
-      <button
-        id="tabNoteBtn"
-        type="button"
-        class="pb-2.5 px-3 text-sm font-semibold border-b-2 border-transparent text-muted hover:text-ink transition-colors"
-      >
-        Birthday Note
-      </button>
-    </div>
-
-    <!-- Drawer Scrollable Body -->
-    <div class="flex-1 overflow-y-auto custom-scroll p-6 space-y-5">
-      <!-- Tab 1: Gift Boxes Editor -->
-      <div id="drawerGiftsPanel" class="space-y-4">
-        <div id="drawerGiftsList" class="space-y-4">
-          <!-- Gift editor cards rendered here -->
-        </div>
-
-        <button
-          id="addGiftBtn"
-          type="button"
-          class="w-full py-3 rounded-2xl border-2 border-dashed border-tulip/50 hover:border-tulip hover:bg-blush/30 text-tulip font-semibold text-sm transition-all flex items-center justify-center gap-2"
-        >
-          <span>＋</span>
-          <span>Add Another Gift Box</span>
-        </button>
-      </div>
-
-      <!-- Tab 2: Birthday Note Editor -->
-      <div id="drawerNotePanel" class="hidden space-y-4">
-        <div>
-          <label for="editNoteHeading" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Salutation</label>
-          <input
-            id="editNoteHeading"
-            type="text"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush focus:outline-none focus:ring-2 focus:ring-tulip/40 text-sm text-ink"
-          />
-        </div>
-        <div>
-          <label for="editNoteBody" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Letter Message</label>
-          <textarea
-            id="editNoteBody"
-            rows="9"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush focus:outline-none focus:ring-2 focus:ring-tulip/40 text-sm text-ink leading-relaxed"
-          ></textarea>
-        </div>
-        <div>
-          <label for="editNoteSignoff" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Sign-off</label>
-          <input
-            id="editNoteSignoff"
-            type="text"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush focus:outline-none focus:ring-2 focus:ring-tulip/40 text-sm text-ink"
-          />
-        </div>
-        <button
-          id="saveNoteBtn"
-          type="button"
-          class="w-full py-2.5 rounded-xl bg-tulip hover:bg-tulipDark text-white font-semibold text-sm shadow-sm transition-colors"
-        >
-          Save Letter Changes
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Subtle Toast Notification -->
-  <div
-    id="toast"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-ink text-white text-xs sm:text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3"
-  >
-    Updated!
-  </div>
-
-  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <!-- ==================== SCRIPT & EASY CONFIGURATION ==================== -->
   <script>
+    /* =========================================================================
+       EASY-TO-EDIT CONFIGURATION BLOCK
+       -------------------------------------------------------------------------
+       Edit the birthday letter and gift boxes below in Notepad or VS Code
+       before uploading to GitHub Pages.
+       Make sure your photo/video files sit in the SAME folder as index.html.
+    ========================================================================= */
+    const BIRTHDAY_CONFIG = {
+      // Full-screen background photo (place IMG_20261114_224010_055.webp in the same folder as index.html)
+      backgroundImage: './IMG_20261114_224010_055.webp',
+
+      // Target birthday midnight (Year, Month-1 [10 = Nov], Day, Hour, Min, Sec)
+      targetDate: new Date(2026, 10, 29, 0, 0, 0, 0),
+
+      // Birthday Letter Content
+      letter: {
+        heading: 'Dear Gelsappi (ijk) 🌷',
+        paragraphs: [
+          'Happy 19th Birthday! Tomorrow marks the beginning of your final teen year, and I hope it feels just as warm, bright, and wonderful as you make every day for the people around you.',
+          'May nineteen bring you spontaneous laughter, peaceful mornings, dreams that slowly turn into real plans, and a hundred new favorite memories worth keeping forever. Never lose that gentle spark and the kindness you carry wherever you go.',
+          'Celebrate big, eat extra cake, and soak in every single second—you deserve all the magic this year has waiting for you.'
+        ],
+        signoff: "Here's to your brightest year yet — Happy 19th! ✨"
+      },
+
+      // Gift Boxes (drop photo1.jpg, video1.mp4, photo2.jpg, photo3.jpg into the same folder)
+      gifts: [
+        {
+          id: 'gift-1',
+          title: 'Gift #1: Favorite Photo 📸',
+          type: 'photo',
+          src: './photo1.jpg',
+          caption: 'One of my favorite moments—proof that your smile makes every frame brighter. ✨',
+          dateTag: 'Sweet Memory • 2026',
+          paletteIdx: 0,
+          defaultArt: 'tulipBouquet'
+        },
+        {
+          id: 'gift-2',
+          title: 'Gift #2: Birthday Video 🎥',
+          type: 'video',
+          src: './video1.mp4',
+          caption: 'Press play for a special birthday video made just for you, Gelsappi!',
+          dateTag: '19th Birthday Reel',
+          paletteIdx: 1,
+          defaultArt: 'videoReel'
+        },
+        {
+          id: 'gift-3',
+          title: 'Gift #3: Core Memory ✨',
+          type: 'photo',
+          src: './photo2.jpg',
+          caption: 'Golden hour skies, endless laughs, and the kind of day you wish you could replay twice.',
+          dateTag: 'Core Memory • Forever',
+          paletteIdx: 2,
+          defaultArt: 'goldenPicnic'
+        },
+        {
+          id: 'gift-4',
+          title: 'Gift #4: Tulip Surprise 🌷',
+          type: 'photo',
+          src: './photo3.jpg',
+          caption: 'Wishing you nineteen blooms of joy, peace, and unforgettable adventures this year!',
+          dateTag: 'Nov 29, 2026 • Turning 19',
+          paletteIdx: 3,
+          defaultArt: 'birthdayCake'
+        }
+      ]
+    };
+
+    /* =========================================================================
+       CORE APPLICATION LOGIC (NO EDITS NEEDED BELOW)
+    ========================================================================= */
     (function () {
       'use strict';
 
-      /* =====================================================================
-         1. STATE & DEFAULT DATA
-      ===================================================================== */
       const PALETTES = [
-        { name: 'Blush Tulip', box: '#FDE2E4', lid: '#F9C6CC', ribbon: '#E26D7A', accent: '#FFF1F2' },
-        { name: 'Sage Garden', box: '#E2EFE7', lid: '#CBE2D4', ribbon: '#5E8C71', accent: '#F2F8F4' },
-        { name: 'Warm Gold', box: '#FBF0D9', lid: '#F6E0B5', ribbon: '#D4A359', accent: '#FFF9EC' },
-        { name: 'Soft Lavender', box: '#EFE6FA', lid: '#DFCEF5', ribbon: '#9C72C9', accent: '#F8F4FD' },
+        { box: '#FDE2E4', lid: '#F9C6CC', ribbon: '#E26D7A' },
+        { box: '#E2EFE7', lid: '#CBE2D4', ribbon: '#5E8C71' },
+        { box: '#FBF0D9', lid: '#F6E0B5', ribbon: '#D4A359' },
+        { box: '#EFE6FA', lid: '#DFCEF5', ribbon: '#9C72C9' }
       ];
 
-      let state = {
-        soundEnabled: true,
-        previewMidnight: false,
-        midnightTriggered: false,
-        note: {
-          heading: 'Dear Gelsappi (ijk) 🌷',
-          body: `Happy 19th Birthday! Tomorrow marks the beginning of your final teen year, and I hope it feels just as warm, bright, and wonderful as you make every day for the people around you.\n\nMay nineteen bring you spontaneous laughter, peaceful mornings, dreams that slowly turn into real plans, and a hundred new favorite memories worth keeping forever. Never lose that gentle spark and the kindness you carry wherever you go.\n\nCelebrate big, eat extra cake, and soak in every single second—you deserve all the magic this year has waiting for you.`,
-          signoff: "Here's to your brightest year yet — Happy 19th! ✨",
-        },
-        gifts: [
-          {
-            id: 'gift-1',
-            title: 'Gift #1: Favorite Photo 📸',
-            type: 'photo',
-            caption: 'One of my favorite moments—proof that your smile makes every frame brighter. ✨',
-            dateTag: 'Sweet Memory • 2026',
-            opened: false,
-            paletteIdx: 0,
-            defaultArt: 'tulipBouquet',
-            mediaUrl: null,
-          },
-          {
-            id: 'gift-2',
-            title: 'Gift #2: Birthday Video 🎥',
-            type: 'video',
-            caption: 'Press play for a little animated birthday reel made just for you, Gelsappi! (Upload your own clip in Customize anytime.)',
-            dateTag: '19th Birthday Reel',
-            opened: false,
-            paletteIdx: 1,
-            defaultArt: 'videoReel',
-            mediaUrl: null,
-          },
-          {
-            id: 'gift-3',
-            title: 'Gift #3: Core Memory ✨',
-            type: 'photo',
-            caption: 'Golden hour skies, endless laughs, and the kind of day you wish you could replay twice.',
-            dateTag: 'Core Memory • Forever',
-            opened: false,
-            paletteIdx: 2,
-            defaultArt: 'goldenPicnic',
-            mediaUrl: null,
-          },
-          {
-            id: 'gift-4',
-            title: 'Gift #4: Tulip Surprise 🌷',
-            type: 'photo',
-            caption: 'A bouquet of digital tulips that never wilt—wishing you nineteen blooms of joy this year!',
-            dateTag: 'Nov 29, 2026 • Turning 19',
-            opened: false,
-            paletteIdx: 3,
-            defaultArt: 'birthdayCake',
-            mediaUrl: null,
-          },
-        ],
-      };
+      let soundEnabled = true;
+      let midnightTriggered = false;
+      const openedGiftIds = new Set();
 
-      /* =====================================================================
-         2. SELF-CONTAINED SVG ARTWORK FOR DEFAULT POLAROID PHOTOS
-            (Zero external image URLs or base64 strings — always crisp!)
-      ===================================================================== */
-      function getDefaultSvgArtwork(artKey) {
-        if (artKey === 'goldenPicnic') {
-          return `
-            <svg viewBox="0 0 400 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="sunsetGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#FDE2E4"/>
-                  <stop offset="55%" stop-color="#FDECC8"/>
-                  <stop offset="100%" stop-color="#F9C6CC"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="320" fill="url(#sunsetGrad)"/>
-              <circle cx="200" cy="145" r="56" fill="#FFF7E0" opacity="0.9"/>
-              <circle cx="200" cy="145" r="72" fill="#FFF7E0" opacity="0.3"/>
-              <!-- Soft hills -->
-              <path d="M0 230 Q100 185 210 225 T400 215 L400 320 L0 320 Z" fill="#89B099" opacity="0.7"/>
-              <path d="M0 255 Q130 215 260 250 T400 240 L400 320 L0 320 Z" fill="#5E8C71"/>
-              <!-- Sparkles -->
-              <g fill="#D4A359">
-                <circle cx="72" cy="70" r="3"/>
-                <circle cx="330" cy="82" r="3.5"/>
-                <circle cx="115" cy="110" r="2"/>
-                <circle cx="295" cy="128" r="2.5"/>
-              </g>
-              <!-- Little tulips on hill -->
-              <g transform="translate(85,220)">
-                <path d="M0 30 Q-2 15 0 0" stroke="#3E6B52" stroke-width="3" fill="none"/>
-                <path d="M-8 0 C-8 -14 8 -14 8 0 C4 6 -4 6 -8 0 Z" fill="#E26D7A"/>
-              </g>
-              <g transform="translate(310,228)">
-                <path d="M0 28 Q2 14 0 0" stroke="#3E6B52" stroke-width="3" fill="none"/>
-                <path d="M-8 0 C-8 -14 8 -14 8 0 C4 6 -4 6 -8 0 Z" fill="#F497A3"/>
-              </g>
-              <text x="200" y="294" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="18" fill="#FFF9F5">Golden Hour Memories ✨</text>
-            </svg>
-          `;
-        }
-
-        if (artKey === 'birthdayCake') {
-          return `
-            <svg viewBox="0 0 400 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <rect width="400" height="320" fill="#FFF4F5"/>
-              <circle cx="200" cy="160" r="120" fill="#FDE2E4" opacity="0.6"/>
-              <!-- Cake Plate -->
-              <ellipse cx="200" cy="245" rx="108" ry="18" fill="#E9D5D8"/>
-              <ellipse cx="200" cy="240" rx="100" ry="14" fill="#FFFFFF"/>
-              <!-- Cake Base -->
-              <rect x="122" y="162" width="156" height="78" rx="14" fill="#F9C6CC"/>
-              <!-- Cream Icing Drip -->
-              <path d="M122 174 Q142 195 162 174 Q182 196 200 174 Q218 196 238 174 Q258 195 278 174 L278 162 Q278 152 268 152 L132 152 Q122 152 122 162 Z" fill="#FFF9F5"/>
-              <!-- "19" Candles -->
-              <rect x="176" y="114" width="10" height="38" rx="4" fill="#5E8C71"/>
-              <rect x="214" y="114" width="10" height="38" rx="4" fill="#D4A359"/>
-              <!-- Flames -->
-              <path d="M181 96 C187 104 186 112 181 112 C176 112 175 104 181 96 Z" fill="#F59E0B"/>
-              <path d="M219 96 C225 104 224 112 219 112 C214 112 213 104 219 96 Z" fill="#F59E0B"/>
-              <!-- Decorative 19 badge -->
-              <text x="200" y="218" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="28" fill="#FFFFFF">19</text>
-              <text x="200" y="286" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="18" fill="#C95260">Make a Wish, Gelsappi 🌷</text>
-            </svg>
-          `;
-        }
-
-        // Default: Tulip Bouquet
-        return `
-          <svg viewBox="0 0 400 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="320" fill="#FFF6F0"/>
-            <circle cx="200" cy="150" r="115" fill="#FDE2E4" opacity="0.55"/>
-            <!-- Stems -->
-            <path d="M200 260 Q198 180 200 120" stroke="#5E8C71" stroke-width="6" stroke-linecap="round" fill="none"/>
-            <path d="M200 260 Q168 195 148 140" stroke="#5E8C71" stroke-width="5" stroke-linecap="round" fill="none"/>
-            <path d="M200 260 Q232 195 252 140" stroke="#5E8C71" stroke-width="5" stroke-linecap="round" fill="none"/>
-            <!-- Leaves -->
-            <path d="M196 225 Q150 210 142 178 Q175 186 196 225 Z" fill="#77A388"/>
-            <path d="M204 225 Q250 210 258 178 Q225 186 204 225 Z" fill="#5E8C71"/>
-            <!-- Center Tulip -->
-            <path d="M174 122 C174 82 226 82 226 122 C226 144 174 144 174 122 Z" fill="#E26D7A"/>
-            <path d="M188 122 C188 86 212 86 212 122 Z" fill="#F28F9B"/>
-            <!-- Left Tulip -->
-            <g transform="translate(148,136) rotate(-18)">
-              <path d="M-20 0 C-20 -34 20 -34 20 0 C20 18 -20 18 -20 0 Z" fill="#F497A3"/>
-            </g>
-            <!-- Right Tulip -->
-            <g transform="translate(252,136) rotate(18)">
-              <path d="M-20 0 C-20 -34 20 -34 20 0 C20 18 -20 18 -20 0 Z" fill="#D95B6A"/>
-            </g>
-            <!-- Ribbon Bow around stems -->
-            <rect x="182" y="232" width="36" height="12" rx="6" fill="#D4A359"/>
-            <text x="200" y="292" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="18" fill="#5E8C71">Fresh Tulips for ijk 🌷</text>
-          </svg>
-        `;
+      /* ---------- Safe HTML Escaping ---------- */
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
 
-      /* =====================================================================
-         3. WEB AUDIO API CELEBRATORY CHIME / POP (NO EXTERNAL AUDIO URLS)
-      ===================================================================== */
+      /* ---------- Web Audio Celebratory Chimes ---------- */
       let audioCtx = null;
 
       function getAudioContext() {
@@ -699,16 +488,15 @@
       }
 
       function playChime(type = 'confetti') {
-        if (!state.soundEnabled) return;
+        if (!soundEnabled) return;
         try {
           const ctx = getAudioContext();
           if (!ctx) return;
 
           const now = ctx.currentTime;
-          // Play a gentle pastel harp-like arpeggio
           const notes = type === 'gift'
-            ? [523.25, 659.25, 783.99, 1046.5] // C5, E5, G5, C6
-            : [587.33, 739.99, 880.0, 1174.66]; // D5, F#5, A5, D6
+            ? [523.25, 659.25, 783.99, 1046.5]
+            : [587.33, 739.99, 880.0, 1174.66];
 
           notes.forEach((freq, idx) => {
             const osc = ctx.createOscillator();
@@ -727,26 +515,18 @@
             osc.stop(now + idx * 0.065 + 0.5);
           });
         } catch (err) {
-          // Silently ignore audio errors if browser blocks autoplay
+          // Ignore audio errors if blocked by browser autoplay policy
         }
       }
 
-      /* =====================================================================
-         4. FULL-SCREEN HTML5 CANVAS PHYSICS CONFETTI ENGINE
-      ===================================================================== */
+      /* ---------- Physics Confetti Canvas ---------- */
       const confettiCanvas = document.getElementById('confettiCanvas');
       const confettiCtx = confettiCanvas.getContext('2d');
       let confettiParticles = [];
       let confettiAnimId = null;
 
       const CONFETTI_COLORS = [
-        '#E26D7A', // Tulip Rose
-        '#F9B4BE', // Blush Pink
-        '#5E8C71', // Sage Green
-        '#D4A359', // Warm Gold
-        '#F7D08A', // Soft Champagne
-        '#B388EB', // Pastel Lilac
-        '#FFFFFF', // Cream White
+        '#E26D7A', '#F9B4BE', '#5E8C71', '#D4A359', '#F7D08A', '#B388EB', '#FFFFFF'
       ];
 
       function resizeConfettiCanvas() {
@@ -774,7 +554,7 @@
           drag: 0.985,
           opacity: 1,
           life: 0,
-          maxLife: 150 + Math.random() * 90,
+          maxLife: 150 + Math.random() * 90
         };
       }
 
@@ -795,12 +575,8 @@
         playChime('confetti');
         const w = confettiCanvas.width;
         const h = confettiCanvas.height;
-
-        // Left side cannon
         spawnBurst(0, h * 0.72, 48, 0.85, -Math.PI / 3.4, 11, 21);
-        // Right side cannon
         spawnBurst(w, h * 0.72, 48, 0.85, -Math.PI + Math.PI / 3.4, 11, 21);
-        // Center celebratory pop
         spawnBurst(w * 0.5, h * 0.55, 55, Math.PI * 1.4, -Math.PI / 2, 7, 17);
       }
 
@@ -850,8 +626,7 @@
           confettiCtx.fillStyle = p.color;
 
           if (p.shape === 'ribbon') {
-            const scaleY = Math.cos(p.tilt);
-            confettiCtx.scale(1, scaleY);
+            confettiCtx.scale(1, Math.cos(p.tilt));
             confettiCtx.fillRect(-p.size / 2, -p.size * 0.9, p.size, p.size * 1.8);
           } else if (p.shape === 'star') {
             drawStar(confettiCtx, p.size * 0.75);
@@ -875,9 +650,7 @@
         }
       }
 
-      /* =====================================================================
-         5. FLOATING BACKGROUND TULIP PETALS
-      ===================================================================== */
+      /* ---------- Floating Tulip Petals ---------- */
       function initFloatingPetals() {
         const container = document.getElementById('petalsContainer');
         const petalColors = ['#F9C6CC', '#FDE2E4', '#E26D7A', '#F7D5D9'];
@@ -909,28 +682,22 @@
         }
       }
 
-      /* =====================================================================
-         6. LIVE COUNTDOWN TO NOVEMBER 29, 2026 00:00:00 LOCAL TIME
-      ===================================================================== */
-      const TARGET_DATE = new Date(2026, 10, 29, 0, 0, 0, 0); // Month 10 = November
-
+      /* ---------- Live Countdown ---------- */
       function pad2(n) {
         return String(Math.max(0, n)).padStart(2, '0');
       }
 
       function updateCountdown() {
         const now = new Date();
-        const diff = TARGET_DATE.getTime() - now.getTime();
-
+        const diff = BIRTHDAY_CONFIG.targetDate.getTime() - now.getTime();
         const countdownView = document.getElementById('countdownView');
         const midnightView = document.getElementById('midnightView');
 
-        if (state.previewMidnight || diff <= 0) {
+        if (diff <= 0) {
           countdownView.classList.add('hidden');
           midnightView.classList.remove('hidden');
-
-          if (!state.midnightTriggered && diff <= 0) {
-            state.midnightTriggered = true;
+          if (!midnightTriggered) {
+            midnightTriggered = true;
             launchFullConfetti();
           }
           return;
@@ -950,34 +717,82 @@
         document.getElementById('cdSeconds').textContent = pad2(seconds);
       }
 
-      /* =====================================================================
-         7. RENDER INTERACTIVE GIFT BOXES
-      ===================================================================== */
+      /* ---------- Graceful Fallback SVG Artworks ---------- */
+      function getFallbackSvgArtwork(artKey) {
+        if (artKey === 'goldenPicnic') {
+          return `
+            <svg viewBox="0 0 400 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sunsetGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FDE2E4"/>
+                  <stop offset="55%" stop-color="#FDECC8"/>
+                  <stop offset="100%" stop-color="#F9C6CC"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="320" fill="url(#sunsetGrad)"/>
+              <circle cx="200" cy="145" r="56" fill="#FFF7E0" opacity="0.9"/>
+              <path d="M0 230 Q100 185 210 225 T400 215 L400 320 L0 320 Z" fill="#89B099" opacity="0.7"/>
+              <path d="M0 255 Q130 215 260 250 T400 240 L400 320 L0 320 Z" fill="#5E8C71"/>
+              <text x="200" y="294" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="18" fill="#FFF9F5">Golden Hour Memories ✨</text>
+            </svg>
+          `;
+        }
+        if (artKey === 'birthdayCake') {
+          return `
+            <svg viewBox="0 0 400 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="320" fill="#FFF4F5"/>
+              <circle cx="200" cy="160" r="120" fill="#FDE2E4" opacity="0.6"/>
+              <ellipse cx="200" cy="245" rx="108" ry="18" fill="#E9D5D8"/>
+              <ellipse cx="200" cy="240" rx="100" ry="14" fill="#FFFFFF"/>
+              <rect x="122" y="162" width="156" height="78" rx="14" fill="#F9C6CC"/>
+              <path d="M122 174 Q142 195 162 174 Q182 196 200 174 Q218 196 238 174 Q258 195 278 174 L278 162 Q278 152 268 152 L132 152 Q122 152 122 162 Z" fill="#FFF9F5"/>
+              <rect x="176" y="114" width="10" height="38" rx="4" fill="#5E8C71"/>
+              <rect x="214" y="114" width="10" height="38" rx="4" fill="#D4A359"/>
+              <path d="M181 96 C187 104 186 112 181 112 C176 112 175 104 181 96 Z" fill="#F59E0B"/>
+              <path d="M219 96 C225 104 224 112 219 112 C214 112 213 104 219 96 Z" fill="#F59E0B"/>
+              <text x="200" y="218" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="28" fill="#FFFFFF">19</text>
+              <text x="200" y="286" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="18" fill="#C95260">Make a Wish, Gelsappi 🌷</text>
+            </svg>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 400 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="320" fill="#FFF6F0"/>
+            <circle cx="200" cy="150" r="115" fill="#FDE2E4" opacity="0.55"/>
+            <path d="M200 260 Q198 180 200 120" stroke="#5E8C71" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M200 260 Q168 195 148 140" stroke="#5E8C71" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M200 260 Q232 195 252 140" stroke="#5E8C71" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M196 225 Q150 210 142 178 Q175 186 196 225 Z" fill="#77A388"/>
+            <path d="M204 225 Q250 210 258 178 Q225 186 204 225 Z" fill="#5E8C71"/>
+            <path d="M174 122 C174 82 226 82 226 122 C226 144 174 144 174 122 Z" fill="#E26D7A"/>
+            <g transform="translate(148,136) rotate(-18)">
+              <path d="M-20 0 C-20 -34 20 -34 20 0 C20 18 -20 18 -20 0 Z" fill="#F497A3"/>
+            </g>
+            <g transform="translate(252,136) rotate(18)">
+              <path d="M-20 0 C-20 -34 20 -34 20 0 C20 18 -20 18 -20 0 Z" fill="#D95B6A"/>
+            </g>
+            <rect x="182" y="232" width="36" height="12" rx="6" fill="#D4A359"/>
+            <text x="200" y="292" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="18" fill="#5E8C71">Fresh Tulips for ijk 🌷</text>
+          </svg>
+        `;
+      }
+
+      /* ---------- Render Gift Boxes ---------- */
       function renderGiftSvg(palette) {
         return `
           <svg viewBox="0 0 180 165" class="w-36 h-32 sm:w-40 sm:h-36 mx-auto overflow-visible" xmlns="http://www.w3.org/2000/svg">
-            <!-- Soft Shadow -->
             <ellipse cx="90" cy="154" rx="58" ry="8" fill="#3A2A2D" opacity="0.09"/>
-
-            <!-- Gift Base Box -->
             <g>
               <rect x="34" y="68" width="112" height="82" rx="14" fill="${palette.box}" stroke="${palette.ribbon}" stroke-opacity="0.22" stroke-width="1.5"/>
-              <!-- Vertical Ribbon on Box -->
               <rect x="80" y="68" width="20" height="82" fill="${palette.ribbon}"/>
-              <!-- Subtle shine -->
               <rect x="44" y="80" width="8" height="54" rx="4" fill="#FFFFFF" opacity="0.45"/>
             </g>
-
-            <!-- Animated Gift Lid & Bow -->
             <g class="gift-lid">
-              <!-- Bow Loops -->
               <path d="M90 46 C72 22 46 28 54 46 C59 55 76 52 90 46 Z" fill="${palette.ribbon}"/>
               <path d="M90 46 C108 22 134 28 126 46 C121 55 104 52 90 46 Z" fill="${palette.ribbon}"/>
               <circle cx="90" cy="46" r="8" fill="${palette.ribbon}"/>
               <circle cx="90" cy="46" r="3.5" fill="#FFF9F5" opacity="0.6"/>
-              <!-- Lid Rect -->
               <rect x="26" y="46" width="128" height="28" rx="10" fill="${palette.lid}" stroke="${palette.ribbon}" stroke-opacity="0.25" stroke-width="1.5"/>
-              <!-- Ribbon on Lid -->
               <rect x="80" y="46" width="20" height="28" fill="${palette.ribbon}"/>
             </g>
           </svg>
@@ -988,16 +803,17 @@
         const grid = document.getElementById('giftsGrid');
         grid.innerHTML = '';
 
-        state.gifts.forEach((gift, index) => {
+        BIRTHDAY_CONFIG.gifts.forEach((gift, index) => {
           const palette = PALETTES[gift.paletteIdx % PALETTES.length];
+          const isOpened = openedGiftIds.has(gift.id);
+
           const card = document.createElement('button');
           card.type = 'button';
           card.className = `gift-card group relative text-left bg-white/85 hover:bg-white backdrop-blur-sm border border-blush/90 rounded-3xl p-5 shadow-soft hover:shadow-card transition-all duration-300 hover:-translate-y-1.5 flex flex-col items-center focus:outline-none focus:ring-2 focus:ring-tulip/50 ${
-            gift.opened ? 'is-opened' : ''
+            isOpened ? 'is-opened' : ''
           }`;
-          card.dataset.id = gift.id;
 
-          const statusPill = gift.opened
+          const statusPill = isOpened
             ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sageLight text-sage">Opened 🌷</span>`
             : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blush/80 text-tulip">Tap to Open</span>`;
 
@@ -1006,53 +822,84 @@
               <span class="text-[11px] font-bold uppercase tracking-wider text-muted">#0${index + 1}</span>
               ${statusPill}
             </div>
-
             <div class="gift-box-wrap my-2 transition-transform duration-300">
               ${renderGiftSvg(palette)}
             </div>
-
             <div class="mt-2 text-center w-full">
               <h3 class="font-serif text-lg font-bold text-ink leading-snug">${escapeHtml(gift.title)}</h3>
-              <p class="text-xs text-muted mt-1">${gift.type === 'video' ? 'Interactive Video Surprise' : 'Polaroid Photo Memory'}</p>
+              <p class="text-xs text-muted mt-1">${gift.type === 'video' ? 'Birthday Video Surprise' : 'Polaroid Photo Memory'}</p>
             </div>
           `;
 
-          card.addEventListener('click', (e) => handleGiftClick(gift.id, card, e));
+          card.addEventListener('click', () => {
+            const rect = card.getBoundingClientRect();
+            card.classList.add('is-opening');
+            launchMiniConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+            setTimeout(() => {
+              openedGiftIds.add(gift.id);
+              renderGiftsGrid();
+              openGiftModal(gift);
+            }, 320);
+          });
+
           grid.appendChild(card);
         });
       }
 
-      function handleGiftClick(giftId, cardEl, event) {
-        const gift = state.gifts.find((g) => g.id === giftId);
-        if (!gift) return;
-
-        // Calculate burst center from card position
-        const rect = cardEl.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-
-        // Trigger lid-opening animation & mini confetti burst
-        cardEl.classList.add('is-opening');
-        launchMiniConfetti(cx, cy);
-
-        setTimeout(() => {
-          gift.opened = true;
-          renderGiftsGrid();
-          openGiftModal(gift);
-        }, 320);
-      }
-
-      /* =====================================================================
-         8. GLASSMORPHISM LIGHTBOX MODAL + INTERACTIVE FALLBACK VIDEO REEL
-      ===================================================================== */
+      /* ---------- Gift Modal + Graceful Video/Photo Fallbacks ---------- */
       let reelAnimId = null;
-      let reelPlaying = true;
 
       function stopReelAnimation() {
         if (reelAnimId) {
           cancelAnimationFrame(reelAnimId);
           reelAnimId = null;
         }
+      }
+
+      function renderFallbackVideoReel(container) {
+        container.innerHTML = `
+          <div class="relative rounded-xl overflow-hidden bg-cream border border-blush/60">
+            <canvas id="birthdayReelCanvas" width="480" height="300" class="w-full h-auto block"></canvas>
+          </div>
+        `;
+        const canvas = document.getElementById('birthdayReelCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const DURATION = 8000;
+        let startTs = performance.now();
+
+        function drawFrame(ts) {
+          const t = ((ts - startTs) % DURATION) / DURATION;
+          const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+          grad.addColorStop(0, '#FFF5F6');
+          grad.addColorStop(0.5, '#FDE2E4');
+          grad.addColorStop(1, '#E7F1EB');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.textAlign = 'center';
+          if (t < 0.5) {
+            ctx.fillStyle = '#5E8C71';
+            ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('NOVEMBER 29, 2026', 240, 115);
+            ctx.fillStyle = '#3A2A2D';
+            ctx.font = 'italic 700 32px "Playfair Display", serif';
+            ctx.fillText('Happy 19th Birthday', 240, 158);
+            ctx.fillStyle = '#E26D7A';
+            ctx.font = '700 28px "Playfair Display", serif';
+            ctx.fillText('Gelsappi 🌷', 240, 196);
+          } else {
+            ctx.fillStyle = '#E26D7A';
+            ctx.font = '700 68px "Playfair Display", serif';
+            ctx.fillText('19', 240, 152);
+            ctx.fillStyle = '#3A2A2D';
+            ctx.font = '500 15px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('Wishing ijk endless joy, laughter & blooms ✨', 240, 205);
+          }
+          reelAnimId = requestAnimationFrame(drawFrame);
+        }
+        reelAnimId = requestAnimationFrame(drawFrame);
       }
 
       function openGiftModal(gift) {
@@ -1068,15 +915,15 @@
         title.textContent = gift.title;
 
         if (gift.type === 'photo') {
-          // Polaroid-style frame
-          const mediaHtml = gift.mediaUrl
-            ? `<img src="${gift.mediaUrl}" alt="${escapeHtml(gift.title)}" class="w-full h-full object-cover" />`
-            : getDefaultSvgArtwork(gift.defaultArt);
-
           body.innerHTML = `
             <div class="w-full max-w-sm bg-white p-3.5 pb-6 rounded-2xl shadow-polaroid border border-blush/70 transform -rotate-1 hover:rotate-0 transition-transform duration-300">
-              <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-cream border border-blush/50">
-                ${mediaHtml}
+              <div id="photoFrameWrap" class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-cream border border-blush/50">
+                <img
+                  id="modalPhotoImg"
+                  src="${escapeHtml(gift.src)}"
+                  alt="${escapeHtml(gift.title)}"
+                  class="w-full h-full object-cover"
+                />
               </div>
               <div class="mt-4 px-1 text-center">
                 <p class="font-serif italic text-base sm:text-lg text-ink leading-snug">
@@ -1088,50 +935,38 @@
               </div>
             </div>
           `;
+
+          const imgEl = document.getElementById('modalPhotoImg');
+          imgEl.addEventListener('error', () => {
+            const wrap = document.getElementById('photoFrameWrap');
+            if (wrap) wrap.innerHTML = getFallbackSvgArtwork(gift.defaultArt);
+          });
         } else {
-          // Video Box
-          if (gift.mediaUrl) {
-            body.innerHTML = `
-              <div class="w-full max-w-md bg-white p-3 rounded-2xl shadow-polaroid border border-blush/70">
+          body.innerHTML = `
+            <div class="w-full max-w-md bg-white p-3 rounded-2xl shadow-polaroid border border-blush/70">
+              <div id="videoFrameWrap" class="w-full">
                 <video
-                  src="${gift.mediaUrl}"
+                  id="modalVideoEl"
+                  src="${escapeHtml(gift.src)}"
                   controls
                   playsinline
                   class="w-full max-h-80 rounded-xl bg-ink/90 object-contain"
                 ></video>
-                <div class="mt-4 px-2 pb-1 text-center">
-                  <p class="font-serif italic text-base text-ink">"${escapeHtml(gift.caption)}"</p>
-                  <span class="inline-block mt-2 px-3 py-0.5 rounded-full bg-cream border border-blush text-[11px] font-semibold tracking-wider uppercase text-muted">
-                    ${escapeHtml(gift.dateTag || 'Birthday Video')}
-                  </span>
-                </div>
               </div>
-            `;
-          } else {
-            // Self-contained animated birthday video reel powered by HTML5 Canvas
-            body.innerHTML = `
-              <div class="w-full max-w-md bg-white p-3 rounded-2xl shadow-polaroid border border-blush/70">
-                <div class="relative rounded-xl overflow-hidden bg-cream border border-blush/60">
-                  <canvas id="birthdayReelCanvas" width="480" height="300" class="w-full h-auto block"></canvas>
-                  <!-- Sleek Video Player Controls Overlay -->
-                  <div class="bg-ink/85 backdrop-blur-sm text-white px-3.5 py-2.5 flex items-center gap-3">
-                    <button id="reelPlayPauseBtn" type="button" class="w-7 h-7 rounded-full bg-tulip hover:bg-rose-400 flex items-center justify-center text-xs font-bold shrink-0">❚❚</button>
-                    <div class="flex-1 h-1.5 bg-white/25 rounded-full overflow-hidden">
-                      <div id="reelProgress" class="h-full bg-tulip rounded-full w-0"></div>
-                    </div>
-                    <button id="reelReplayBtn" type="button" title="Replay" class="text-xs px-2 py-0.5 rounded bg-white/15 hover:bg-white/25">↺</button>
-                  </div>
-                </div>
-                <div class="mt-4 px-2 pb-1 text-center">
-                  <p class="font-serif italic text-base text-ink">"${escapeHtml(gift.caption)}"</p>
-                  <span class="inline-block mt-2 px-3 py-0.5 rounded-full bg-cream border border-blush text-[11px] font-semibold tracking-wider uppercase text-muted">
-                    ${escapeHtml(gift.dateTag || '19th Birthday Reel')}
-                  </span>
-                </div>
+              <div class="mt-4 px-2 pb-1 text-center">
+                <p class="font-serif italic text-base text-ink">"${escapeHtml(gift.caption)}"</p>
+                <span class="inline-block mt-2 px-3 py-0.5 rounded-full bg-cream border border-blush text-[11px] font-semibold tracking-wider uppercase text-muted">
+                  ${escapeHtml(gift.dateTag || 'Birthday Video')}
+                </span>
               </div>
-            `;
-            startInteractiveBirthdayReel();
-          }
+            </div>
+          `;
+
+          const vidEl = document.getElementById('modalVideoEl');
+          vidEl.addEventListener('error', () => {
+            const wrap = document.getElementById('videoFrameWrap');
+            if (wrap) renderFallbackVideoReel(wrap);
+          });
         }
 
         modal.classList.remove('hidden');
@@ -1147,7 +982,6 @@
         const modal = document.getElementById('giftModal');
         const card = document.getElementById('giftModalCard');
 
-        // Pause any active HTML5 video
         const vid = modal.querySelector('video');
         if (vid) vid.pause();
 
@@ -1159,382 +993,54 @@
         }, 200);
       }
 
-      /* Self-contained animated birthday video reel for default Video Gift */
-      function startInteractiveBirthdayReel() {
-        const canvas = document.getElementById('birthdayReelCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        const playBtn = document.getElementById('reelPlayPauseBtn');
-        const replayBtn = document.getElementById('reelReplayBtn');
-        const progressEl = document.getElementById('reelProgress');
+      /* ---------- Render Birthday Letter ---------- */
+      function renderLetter() {
+        document.getElementById('letterHeading').textContent = BIRTHDAY_CONFIG.letter.heading;
+        document.getElementById('letterSignoff').textContent = BIRTHDAY_CONFIG.letter.signoff;
 
-        const DURATION = 9000; // 9 second looping celebratory reel
-        let elapsed = 0;
-        let lastTs = performance.now();
-        reelPlaying = true;
-
-        const sparkles = Array.from({ length: 24 }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: 1.5 + Math.random() * 2.5,
-          speed: 0.3 + Math.random() * 0.6,
-          phase: Math.random() * Math.PI * 2,
-        }));
-
-        playBtn.addEventListener('click', () => {
-          reelPlaying = !reelPlaying;
-          playBtn.textContent = reelPlaying ? '❚❚' : '▶';
-          lastTs = performance.now();
-        });
-
-        replayBtn.addEventListener('click', () => {
-          elapsed = 0;
-          reelPlaying = true;
-          playBtn.textContent = '❚❚';
-          lastTs = performance.now();
-        });
-
-        function renderFrame(ts) {
-          const dt = ts - lastTs;
-          lastTs = ts;
-          if (reelPlaying) {
-            elapsed = (elapsed + dt) % DURATION;
-          }
-          const t = elapsed / DURATION; // 0 -> 1
-          progressEl.style.width = `${(t * 100).toFixed(1)}%`;
-
-          // Soft dreamy pastel gradient background
-          const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-          grad.addColorStop(0, '#FFF5F6');
-          grad.addColorStop(0.5, '#FDE2E4');
-          grad.addColorStop(1, '#E7F1EB');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-          // Twinkling floating sparkles
-          sparkles.forEach((s) => {
-            s.y -= reelPlaying ? s.speed * 0.5 : 0;
-            if (s.y < -10) s.y = canvas.height + 10;
-            const alpha = 0.35 + 0.55 * Math.sin(ts * 0.004 + s.phase);
-            ctx.fillStyle = `rgba(212, 163, 89, ${alpha})`;
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fill();
-          });
-
-          // 3 Animated Scenes
-          ctx.textAlign = 'center';
-          if (t < 0.33) {
-            const p = t / 0.33;
-            const yOff = (1 - Math.min(1, p * 2.5)) * 18;
-            ctx.fillStyle = '#5E8C71';
-            ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText('NOVEMBER 29, 2026', 240, 112 + yOff);
-
-            ctx.fillStyle = '#3A2A2D';
-            ctx.font = 'italic 700 34px "Playfair Display", serif';
-            ctx.fillText('Happy 19th Birthday', 240, 158 + yOff);
-
-            ctx.fillStyle = '#E26D7A';
-            ctx.font = '700 30px "Playfair Display", serif';
-            ctx.fillText('Gelsappi 🌷', 240, 198 + yOff);
-          } else if (t < 0.66) {
-            const p = (t - 0.33) / 0.33;
-            const pulse = 1 + Math.sin(p * Math.PI * 4) * 0.04;
-            ctx.save();
-            ctx.translate(240, 140);
-            ctx.scale(pulse, pulse);
-            ctx.fillStyle = '#E26D7A';
-            ctx.font = '700 72px "Playfair Display", serif';
-            ctx.fillText('19', 0, 16);
-            ctx.restore();
-
-            ctx.fillStyle = '#3A2A2D';
-            ctx.font = '500 16px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText('Wishing ijk endless joy, laughter & blooms ✨', 240, 212);
-          } else {
-            ctx.fillStyle = '#5E8C71';
-            ctx.font = 'italic 700 28px "Playfair Display", serif';
-            ctx.fillText('Make a Wish! 🎂🌷', 240, 145);
-
-            ctx.fillStyle = '#7B6569';
-            ctx.font = '500 14px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText('Upload your own video anytime in Customize', 240, 184);
-          }
-
-          reelAnimId = requestAnimationFrame(renderFrame);
-        }
-
-        reelAnimId = requestAnimationFrame(renderFrame);
+        const bodyEl = document.getElementById('letterBody');
+        bodyEl.innerHTML = BIRTHDAY_CONFIG.letter.paragraphs
+          .map((p) => `<p>${escapeHtml(p)}</p>`)
+          .join('');
       }
 
-      /* =====================================================================
-         9. BIRTHDAY NOTE RENDERING
-      ===================================================================== */
-      function renderNote() {
-        document.getElementById('noteHeadingDisplay').textContent = state.note.heading;
-        document.getElementById('noteBodyDisplay').textContent = state.note.body;
-        document.getElementById('noteSignoffDisplay').textContent = state.note.signoff;
+      /* ---------- Apply Background Photo with Graceful Fallback ---------- */
+      function applyBackgroundPhoto() {
+        const bgLayer = document.getElementById('bgPhotoLayer');
+        if (!bgLayer || !BIRTHDAY_CONFIG.backgroundImage) return;
+
+        const img = new Image();
+        img.onload = () => {
+          bgLayer.style.backgroundImage = `url('${BIRTHDAY_CONFIG.backgroundImage}')`;
+        };
+        img.src = BIRTHDAY_CONFIG.backgroundImage;
       }
 
-      /* =====================================================================
-         10. DISCREET CUSTOMIZE DRAWER (UPLOAD PHOTOS/VIDEOS, ADD GIFTS, EDIT NOTE)
-      ===================================================================== */
-      function openCustomizeDrawer() {
-        renderDrawerGifts();
-        document.getElementById('editNoteHeading').value = state.note.heading;
-        document.getElementById('editNoteBody').value = state.note.body;
-        document.getElementById('editNoteSignoff').value = state.note.signoff;
-
-        document.getElementById('customizeBackdrop').classList.remove('hidden');
-        document.getElementById('customizeDrawer').classList.remove('translate-x-full');
-      }
-
-      function closeCustomizeDrawer() {
-        document.getElementById('customizeBackdrop').classList.add('hidden');
-        document.getElementById('customizeDrawer').classList.add('translate-x-full');
-      }
-
-      function renderDrawerGifts() {
-        const container = document.getElementById('drawerGiftsList');
-        container.innerHTML = '';
-
-        state.gifts.forEach((gift, idx) => {
-          const item = document.createElement('div');
-          item.className = 'bg-white border border-blush rounded-2xl p-4 shadow-sm space-y-3';
-
-          const acceptAttr = gift.type === 'video' ? 'video/mp4,video/webm,video/quicktime,video/*' : 'image/*';
-          const uploadLabel = gift.mediaUrl
-            ? (gift.type === 'video' ? '✓ Custom Video Uploaded (Replace)' : '✓ Custom Photo Uploaded (Replace)')
-            : (gift.type === 'video' ? 'Upload Video (MP4 / WebM / MOV)' : 'Upload Photo (JPG / PNG / WebP)');
-
-          item.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-tulip">Gift #${idx + 1}</span>
-              <div class="flex items-center gap-2">
-                <select
-                  data-field="type"
-                  class="text-xs bg-cream border border-blush rounded-lg px-2 py-1 text-ink font-medium focus:outline-none"
-                >
-                  <option value="photo" ${gift.type === 'photo' ? 'selected' : ''}>📸 Photo</option>
-                  <option value="video" ${gift.type === 'video' ? 'selected' : ''}>🎥 Video</option>
-                </select>
-                ${
-                  state.gifts.length > 1
-                    ? `<button type="button" data-action="delete" title="Remove gift" class="text-xs text-muted hover:text-tulip px-1.5 py-0.5 rounded hover:bg-blush/40">✕</button>`
-                    : ''
-                }
-              </div>
-            </div>
-
-            <input
-              type="text"
-              data-field="title"
-              value="${escapeAttr(gift.title)}"
-              placeholder="Gift title"
-              class="w-full px-3 py-2 rounded-xl bg-cream/70 border border-blush/80 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-tulip/40"
-            />
-
-            <textarea
-              rows="2"
-              data-field="caption"
-              placeholder="Caption or message inside the gift"
-              class="w-full px-3 py-2 rounded-xl bg-cream/70 border border-blush/80 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-tulip/40"
-            >${escapeHtml(gift.caption)}</textarea>
-
-            <input
-              type="text"
-              data-field="dateTag"
-              value="${escapeAttr(gift.dateTag || '')}"
-              placeholder="Date tag (e.g. Nov 29, 2026)"
-              class="w-full px-3 py-1.5 rounded-xl bg-cream/70 border border-blush/80 text-xs text-muted focus:outline-none focus:ring-2 focus:ring-tulip/40"
-            />
-
-            <label class="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-xl bg-blush/45 hover:bg-blush/75 text-tulipDark text-xs font-semibold cursor-pointer transition-colors">
-              <span>${gift.type === 'video' ? '🎬' : '🖼️'}</span>
-              <span class="truncate">${uploadLabel}</span>
-              <input type="file" accept="${acceptAttr}" data-field="file" class="hidden" />
-            </label>
-          `;
-
-          // Wire up field listeners
-          item.querySelector('[data-field="type"]').addEventListener('change', (e) => {
-            gift.type = e.target.value;
-            gift.mediaUrl = null; // Clear incompatible media type
-            renderGiftsGrid();
-            renderDrawerGifts();
-            showToast('Gift type updated!');
-          });
-
-          item.querySelector('[data-field="title"]').addEventListener('input', (e) => {
-            gift.title = e.target.value;
-            renderGiftsGrid();
-          });
-
-          item.querySelector('[data-field="caption"]').addEventListener('input', (e) => {
-            gift.caption = e.target.value;
-          });
-
-          item.querySelector('[data-field="dateTag"]').addEventListener('input', (e) => {
-            gift.dateTag = e.target.value;
-          });
-
-          item.querySelector('[data-field="file"]').addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            if (gift.mediaUrl) {
-              URL.revokeObjectURL(gift.mediaUrl);
-            }
-            gift.mediaUrl = URL.createObjectURL(file);
-            renderDrawerGifts();
-            showToast(`${gift.type === 'video' ? 'Video' : 'Photo'} added to ${gift.title}!`);
-          });
-
-          const delBtn = item.querySelector('[data-action="delete"]');
-          if (delBtn) {
-            delBtn.addEventListener('click', () => {
-              state.gifts = state.gifts.filter((g) => g.id !== gift.id);
-              renderGiftsGrid();
-              renderDrawerGifts();
-              showToast('Gift box removed');
-            });
-          }
-
-          container.appendChild(item);
-        });
-      }
-
-      /* =====================================================================
-         11. UTILITY HELPERS & TOAST
-      ===================================================================== */
-      let toastTimer = null;
-      function showToast(message) {
-        const toast = document.getElementById('toast');
-        toast.textContent = message;
-        toast.classList.remove('opacity-0', 'translate-y-3');
-        toast.classList.add('opacity-100', 'translate-y-0');
-
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.remove('opacity-100', 'translate-y-0');
-          toast.classList.add('opacity-0', 'translate-y-3');
-        }, 2300);
-      }
-
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function escapeAttr(str) {
-        return escapeHtml(str).replace(/'/g, '&#39;');
-      }
-
-      /* =====================================================================
-         12. EVENT LISTENERS & INITIALIZATION
-      ===================================================================== */
+      /* ---------- Initialize ---------- */
       function init() {
+        applyBackgroundPhoto();
         initFloatingPetals();
+        renderLetter();
         renderGiftsGrid();
-        renderNote();
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // Confetti buttons
         document.getElementById('heroConfettiBtn').addEventListener('click', launchFullConfetti);
         document.getElementById('floatingConfettiBtn').addEventListener('click', launchFullConfetti);
         document.getElementById('modalConfettiBtn').addEventListener('click', launchFullConfetti);
 
-        // Sound toggle
         document.getElementById('soundToggleBtn').addEventListener('click', () => {
-          state.soundEnabled = !state.soundEnabled;
-          document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
-          document.getElementById('soundLabel').textContent = state.soundEnabled ? 'Sound On' : 'Muted';
-          showToast(state.soundEnabled ? 'Celebratory chimes enabled' : 'Sound muted');
+          soundEnabled = !soundEnabled;
+          document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+          document.getElementById('soundLabel').textContent = soundEnabled ? 'Sound On' : 'Muted';
         });
 
-        // Preview Midnight Mode toggle
-        document.getElementById('toggleMidnightBtn').addEventListener('click', () => {
-          state.previewMidnight = !state.previewMidnight;
-          document.getElementById('toggleMidnightText').textContent = state.previewMidnight
-            ? 'Back to Live Countdown'
-            : 'Preview Midnight Mode';
-          updateCountdown();
-          if (state.previewMidnight) {
-            launchFullConfetti();
-          }
-        });
-
-        // Modal close handlers
         document.getElementById('closeModalBtn').addEventListener('click', closeGiftModal);
         document.getElementById('giftModal').addEventListener('click', (e) => {
           if (e.target.id === 'giftModal') closeGiftModal();
         });
         document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-            closeGiftModal();
-            closeCustomizeDrawer();
-          }
-        });
-
-        // Customize drawer handlers
-        document.getElementById('openCustomizeBtn').addEventListener('click', openCustomizeDrawer);
-        document.getElementById('closeCustomizeBtn').addEventListener('click', closeCustomizeDrawer);
-        document.getElementById('customizeBackdrop').addEventListener('click', closeCustomizeDrawer);
-
-        // Drawer tabs
-        const tabGiftsBtn = document.getElementById('tabGiftsBtn');
-        const tabNoteBtn = document.getElementById('tabNoteBtn');
-        const drawerGiftsPanel = document.getElementById('drawerGiftsPanel');
-        const drawerNotePanel = document.getElementById('drawerNotePanel');
-
-        tabGiftsBtn.addEventListener('click', () => {
-          tabGiftsBtn.classList.add('border-tulip', 'text-tulip');
-          tabGiftsBtn.classList.remove('border-transparent', 'text-muted');
-          tabNoteBtn.classList.remove('border-tulip', 'text-tulip');
-          tabNoteBtn.classList.add('border-transparent', 'text-muted');
-          drawerGiftsPanel.classList.remove('hidden');
-          drawerNotePanel.classList.add('hidden');
-        });
-
-        tabNoteBtn.addEventListener('click', () => {
-          tabNoteBtn.classList.add('border-tulip', 'text-tulip');
-          tabNoteBtn.classList.remove('border-transparent', 'text-muted');
-          tabGiftsBtn.classList.remove('border-tulip', 'text-tulip');
-          tabGiftsBtn.classList.add('border-transparent', 'text-muted');
-          drawerNotePanel.classList.remove('hidden');
-          drawerGiftsPanel.classList.add('hidden');
-        });
-
-        // Add new gift box
-        document.getElementById('addGiftBtn').addEventListener('click', () => {
-          const nextNum = state.gifts.length + 1;
-          state.gifts.push({
-            id: `gift-${Date.now()}`,
-            title: `Gift #${nextNum}: Special Surprise 🌷`,
-            type: 'photo',
-            caption: 'Another little surprise picked just for your 19th birthday!',
-            dateTag: 'Nov 29, 2026',
-            opened: false,
-            paletteIdx: (nextNum - 1) % PALETTES.length,
-            defaultArt: 'tulipBouquet',
-            mediaUrl: null,
-          });
-          renderGiftsGrid();
-          renderDrawerGifts();
-          showToast('New gift box added! 🎁');
-        });
-
-        // Save birthday note
-        document.getElementById('saveNoteBtn').addEventListener('click', () => {
-          state.note.heading = document.getElementById('editNoteHeading').value.trim() || 'Dear Gelsappi (ijk) 🌷';
-          state.note.body = document.getElementById('editNoteBody').value;
-          state.note.signoff = document.getElementById('editNoteSignoff').value.trim();
-          renderNote();
-          showToast('Birthday letter updated! 🌷');
+          if (e.key === 'Escape') closeGiftModal();
         });
       }
 
