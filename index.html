@@ -430,7 +430,8 @@
           caption: '',
           dateTag: '',
           paletteIdx: 2,
-          defaultArt: 'goldenPicnic'
+          defaultArt: 'goldenPicnic',
+          hasRatingSlider: true
         },
         {
           id: 'gift-4',
@@ -914,6 +915,7 @@
         title.textContent = gift.title;
 
         const hasText = Boolean((gift.caption && gift.caption.trim()) || (gift.dateTag && gift.dateTag.trim()));
+        const showSlider = Boolean(gift.hasRatingSlider);
 
         if (gift.type === 'photo') {
           body.innerHTML = `
@@ -923,7 +925,7 @@
                   id="modalPhotoImg"
                   src="${escapeHtml(gift.src)}"
                   alt="${escapeHtml(gift.title)}"
-                  class="block w-auto h-auto max-w-full max-h-[65vh] object-contain"
+                  class="block w-auto h-auto max-w-full ${showSlider ? 'max-h-[48vh]' : 'max-h-[65vh]'} object-contain"
                 />
               </div>
               ${hasText ? `
@@ -933,7 +935,64 @@
                 </div>
               ` : ''}
             </div>
+            ${showSlider ? `
+              <div class="w-full max-w-sm mt-5 bg-cream/90 border border-blush rounded-2xl p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <label for="hairRatingSlider" class="text-xs font-bold uppercase tracking-wider text-muted">Rate It ✨</label>
+                  <span id="hairRatingValue" class="font-serif text-xl font-bold text-tulip">9.1 / 10</span>
+                </div>
+                <input
+                  id="hairRatingSlider"
+                  type="range"
+                  min="9.1"
+                  max="10"
+                  step="0.1"
+                  value="9.1"
+                  class="w-full h-2.5 bg-blush rounded-full appearance-none cursor-pointer accent-tulip"
+                />
+                <div class="flex justify-between text-[10px] font-semibold text-muted mt-1.5 px-0.5">
+                  <span>9.1</span>
+                  <span>9.4</span>
+                  <span>9.7</span>
+                  <span>10 👑</span>
+                </div>
+                <p id="hairRatingNote" class="text-center text-xs font-medium text-sage mt-2.5">Already iconic ✨</p>
+              </div>
+            ` : ''}
           `;
+
+          if (showSlider) {
+            const slider = document.getElementById('hairRatingSlider');
+            const valEl = document.getElementById('hairRatingValue');
+            const noteEl = document.getElementById('hairRatingNote');
+            let celebratedTen = false;
+
+            const updateRatingDisplay = () => {
+              const val = parseFloat(slider.value);
+              const formatted = val >= 10 ? '10' : val.toFixed(1);
+              valEl.textContent = `${formatted} / 10`;
+
+              if (val >= 10) {
+                noteEl.textContent = '10/10 — Literal Perfection!! 👑🎉';
+                if (!celebratedTen) {
+                  celebratedTen = true;
+                  const rect = slider.getBoundingClientRect();
+                  launchMiniConfetti(rect.left + rect.width / 2, rect.top);
+                }
+              } else if (val >= 9.8) {
+                noteEl.textContent = 'Almost flawless 🌷';
+                celebratedTen = false;
+              } else if (val >= 9.5) {
+                noteEl.textContent = 'Main character energy 💁‍♀️';
+                celebratedTen = false;
+              } else {
+                noteEl.textContent = 'Already iconic ✨';
+                celebratedTen = false;
+              }
+            };
+
+            slider.addEventListener('input', updateRatingDisplay);
+          }
 
           const imgEl = document.getElementById('modalPhotoImg');
           imgEl.addEventListener('error', () => {
