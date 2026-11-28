@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy 19th Birthday, Gelsappi 🌷</title>
+
   <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Great Vibes (Calligraphy) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -146,7 +147,7 @@
       -webkit-backdrop-filter: blur(2px);
     }
 
-    /* Centered Calligraphy Splash ("Inderjit") Animation */
+    /* Centered Calligraphy & Cake Splash ("Inderjit") Animation */
     @keyframes calligraphyReveal {
       0% {
         opacity: 0;
@@ -192,13 +193,43 @@
   <!-- Full-Screen Physics Confetti Canvas -->
   <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
 
-  <!-- Centered Calligraphy Splash Overlay ("Inderjit") -->
+  <!-- Centered Calligraphy & Birthday Cake Splash Overlay ("Inderjit") -->
   <div
     id="calligraphySplash"
-    class="fixed inset-0 z-[60] pointer-events-none flex items-center justify-center px-4 opacity-0"
+    class="fixed inset-0 z-[60] pointer-events-none flex flex-col items-center justify-center gap-1 px-4 opacity-0"
     aria-hidden="true"
   >
-    <span class="font-calligraphy calligraphy-glow text-6xl sm:text-8xl md:text-9xl text-tulip select-none tracking-wide">
+    <!-- Pastel 19th Birthday Cake SVG -->
+    <svg
+      viewBox="0 0 180 150"
+      class="w-28 h-24 sm:w-36 sm:h-32 md:w-44 md:h-36 drop-shadow-[0_10px_24px_rgba(226,109,122,0.4)] select-none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <!-- Plate -->
+      <ellipse cx="90" cy="134" rx="74" ry="11" fill="#FFFFFF" opacity="0.95" />
+      <ellipse cx="90" cy="134" rx="64" ry="7" fill="#FDE2E4" />
+      <!-- Cake Base -->
+      <rect x="34" y="72" width="112" height="58" rx="14" fill="#F9C6CC" stroke="#E26D7A" stroke-width="2" />
+      <!-- Cream Frosting Drip -->
+      <path
+        d="M34 84 Q48 100 62 84 Q76 100 90 84 Q104 100 118 84 Q132 100 146 84 L146 74 Q146 66 136 66 L44 66 Q34 66 34 74 Z"
+        fill="#FFF9F5"
+      />
+      <!-- Cake Dots -->
+      <circle cx="52" cy="108" r="3.5" fill="#FFF9F5" opacity="0.9" />
+      <circle cx="90" cy="112" r="3.5" fill="#D4A359" opacity="0.95" />
+      <circle cx="128" cy="108" r="3.5" fill="#FFF9F5" opacity="0.9" />
+      <!-- Candles -->
+      <rect x="64" y="34" width="9" height="32" rx="4" fill="#5E8C71" />
+      <rect x="85.5" y="28" width="9" height="38" rx="4" fill="#E26D7A" />
+      <rect x="107" y="34" width="9" height="32" rx="4" fill="#D4A359" />
+      <!-- Candle Flames -->
+      <path d="M68.5 16 C74 23 73.5 31 68.5 31 C63.5 31 63 23 68.5 16 Z" fill="#F59E0B" />
+      <path d="M90 10 C95.5 17 95 25 90 25 C85 25 84.5 17 90 10 Z" fill="#FBBF24" />
+      <path d="M111.5 16 C117 23 116.5 31 111.5 31 C106.5 31 106 23 111.5 16 Z" fill="#F59E0B" />
+    </svg>
+
+    <span class="font-calligraphy calligraphy-glow text-6xl sm:text-8xl md:text-9xl text-tulip select-none tracking-wide leading-none">
       Inderjit
     </span>
   </div>
@@ -398,7 +429,7 @@
 
       <!-- Modal Content -->
       <div id="modalBody" class="p-5 sm:p-7 overflow-y-auto flex-1 flex flex-col items-center">
-        <!-- Populated dynamically with photo/video or graceful fallback -->
+        <!-- Populated dynamically with photo + optional rating slider -->
       </div>
 
       <!-- Modal Footer -->
@@ -420,76 +451,78 @@
     /* =========================================================================
        EASY-TO-EDIT CONFIGURATION BLOCK
        -------------------------------------------------------------------------
-       Edit the birthday letter and gift boxes below in Notepad or VS Code
+       Edit the birthday letter, photo paths, or notification settings below
        before uploading to GitHub Pages.
-       Make sure your photo/video files sit in the SAME folder as index.html.
+       Make sure your image files sit in the SAME folder as index.html.
     ========================================================================= */
     const BIRTHDAY_CONFIG = {
       // Full-screen background photo (place IMG_20261114_224010_055.webp in the same folder as index.html)
       backgroundImage: './IMG_20261114_224010_055.webp',
 
+      // Optional: Paste a free Formspree URL (e.g. 'https://formspree.io/f/yourid') to get her Photo #3 rating emailed to you silently
+      ratingEndpoint: '',
+
+      // Optional: Add your WhatsApp number with country code, digits only (e.g. '919876543210') for a 1-tap share link
+      whatsappNumber: '',
+
       // Target birthday midnight (Year, Month-1 [10 = Nov], Day, Hour, Min, Sec)
       targetDate: new Date(2026, 10, 29, 0, 0, 0, 0),
 
-      // Birthday Letter Content
+      // Birthday Letter Text
       letter: {
         heading: 'Dear Gelsappi (ijk) 🌷',
         paragraphs: [
           'Happy 19th Birthday! Tomorrow marks the beginning of your final teen year, and I hope it feels just as warm, bright, and wonderful as you make every day for the people around you.',
           'May nineteen bring you spontaneous laughter, peaceful mornings, dreams that slowly turn into real plans, and a hundred new favorite memories worth keeping forever. Never lose that gentle spark and the kindness you carry wherever you go.',
-          'Celebrate big, eat extra cake, and soak in every single second—you deserve all the magic this year has waiting for you.'
+          'Celebrate big, eat extra cake, and soak in every single second—you deserve all the magic this year has waiting for you.',
         ],
-        signoff: "Here's to your brightest year yet — Happy 19th! ✨"
+        signoff: "Here's to your brightest year yet — Happy 19th! ✨",
       },
 
-      // Gift Boxes (drop photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg into the same folder)
+      // 4 Gift Boxes (matching your exact GitHub repository filenames)
       gifts: [
         {
           id: 'gift-1',
           title: 'Quote of the Month 🐱',
           type: 'photo',
           src: './photo1.jpg',
-          caption: '',
-          dateTag: '',
           paletteIdx: 0,
-          defaultArt: 'tulipBouquet'
+          defaultArt: 'tulipBouquet',
+          opened: false,
         },
         {
           id: 'gift-2',
           title: 'Kuchkalat',
           type: 'photo',
           src: './photo2.jpg',
-          caption: '',
-          dateTag: '',
           paletteIdx: 1,
-          defaultArt: 'tulipBouquet'
+          defaultArt: 'goldenPicnic',
+          opened: false,
         },
         {
           id: 'gift-3',
           title: 'Random',
           type: 'photo',
           src: './photo3.jpg',
-          caption: '',
-          dateTag: '',
           paletteIdx: 2,
-          defaultArt: 'goldenPicnic',
-          hasRatingSlider: true
+          defaultArt: 'birthdayCake',
+          hasRatingSlider: true,
+          opened: false,
         },
         {
           id: 'gift-4',
           title: 'Surprise',
           type: 'photo',
           src: './photo4.jpg',
-          caption: '',
-          dateTag: '',
           paletteIdx: 3,
-          defaultArt: 'birthdayCake'
-        }
-      ]
+          defaultArt: 'tulipBouquet',
+          opened: false,
+        },
+      ],
     };
 
     /* =========================================================================
-       CORE APPLICATION LOGIC (NO EDITS NEEDED BELOW)
+       CORE APPLICATION LOGIC
     ========================================================================= */
     (function () {
       'use strict';
@@ -498,14 +531,14 @@
         { box: '#FDE2E4', lid: '#F9C6CC', ribbon: '#E26D7A' },
         { box: '#E2EFE7', lid: '#CBE2D4', ribbon: '#5E8C71' },
         { box: '#FBF0D9', lid: '#F6E0B5', ribbon: '#D4A359' },
-        { box: '#EFE6FA', lid: '#DFCEF5', ribbon: '#9C72C9' }
+        { box: '#EFE6FA', lid: '#DFCEF5', ribbon: '#9C72C9' },
       ];
 
       let soundEnabled = true;
       let midnightTriggered = false;
-      const openedGiftIds = new Set();
+      let audioCtx = null;
 
-      /* ---------- Safe HTML Escaping ---------- */
+      /* ---------- Utility Helpers ---------- */
       function escapeHtml(str) {
         return String(str || '')
           .replace(/&/g, '&amp;')
@@ -514,62 +547,128 @@
           .replace(/"/g, '&quot;');
       }
 
-      /* ---------- Web Audio Celebratory Chimes ---------- */
-      let audioCtx = null;
-
-      function getAudioContext() {
-        if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) {
-            audioCtx = new AudioContextClass();
-          }
-        }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        return audioCtx;
+      function pad2(n) {
+        return String(Math.max(0, n)).padStart(2, '0');
       }
 
+      function getRatingMessage(val) {
+        if (val >= 10) return '10/10 — Absolute perfection! 👑✨';
+        if (val >= 9.7) return 'Iconic hair energy! ✨🌷';
+        if (val >= 9.4) return 'Super pretty! 💖';
+        return 'Minimum 9.1 allowed anyway 😌✨';
+      }
+
+      /* ---------- Fallback SVG Artwork (when local photos aren't present in preview) ---------- */
+      function getDefaultSvgArtwork(artKey) {
+        if (artKey === 'goldenPicnic') {
+          return `
+            <svg viewBox="0 0 400 320" class="w-72 sm:w-80 h-auto block" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sunsetGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FDE2E4"/>
+                  <stop offset="55%" stop-color="#FDECC8"/>
+                  <stop offset="100%" stop-color="#F9C6CC"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="320" fill="url(#sunsetGrad)"/>
+              <circle cx="200" cy="145" r="56" fill="#FFF7E0" opacity="0.9"/>
+              <path d="M0 230 Q100 185 210 225 T400 215 L400 320 L0 320 Z" fill="#89B099" opacity="0.7"/>
+              <path d="M0 255 Q130 215 260 250 T400 240 L400 320 L0 320 Z" fill="#5E8C71"/>
+              <text x="200" y="294" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="18" fill="#FFF9F5">Upload photo2.jpg ✨</text>
+            </svg>
+          `;
+        }
+        if (artKey === 'birthdayCake') {
+          return `
+            <svg viewBox="0 0 400 320" class="w-72 sm:w-80 h-auto block" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="320" fill="#FFF4F5"/>
+              <circle cx="200" cy="160" r="120" fill="#FDE2E4" opacity="0.6"/>
+              <ellipse cx="200" cy="240" rx="100" ry="14" fill="#FFFFFF"/>
+              <rect x="122" y="162" width="156" height="78" rx="14" fill="#F9C6CC"/>
+              <path d="M122 174 Q142 195 162 174 Q182 196 200 174 Q218 196 238 174 Q258 195 278 174 L278 162 Q278 152 268 152 L132 152 Q122 152 122 162 Z" fill="#FFF9F5"/>
+              <rect x="176" y="114" width="10" height="38" rx="4" fill="#5E8C71"/>
+              <rect x="214" y="114" width="10" height="38" rx="4" fill="#D4A359"/>
+              <path d="M181 96 C187 104 186 112 181 112 C176 112 175 104 181 96 Z" fill="#F59E0B"/>
+              <path d="M219 96 C225 104 224 112 219 112 C214 112 213 104 219 96 Z" fill="#F59E0B"/>
+              <text x="200" y="218" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="28" fill="#FFFFFF">19</text>
+              <text x="200" y="286" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="18" fill="#C95260">Make a Wish, Gelsappi 🌷</text>
+            </svg>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 400 320" class="w-72 sm:w-80 h-auto block" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="320" fill="#FFF6F0"/>
+            <circle cx="200" cy="150" r="115" fill="#FDE2E4" opacity="0.55"/>
+            <path d="M200 260 Q198 180 200 120" stroke="#5E8C71" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M200 260 Q168 195 148 140" stroke="#5E8C71" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M200 260 Q232 195 252 140" stroke="#5E8C71" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M174 122 C174 82 226 82 226 122 C226 144 174 144 174 122 Z" fill="#E26D7A"/>
+            <g transform="translate(148,136) rotate(-18)"><path d="M-20 0 C-20 -34 20 -34 20 0 C20 18 -20 18 -20 0 Z" fill="#F497A3"/></g>
+            <g transform="translate(252,136) rotate(18)"><path d="M-20 0 C-20 -34 20 -34 20 0 C20 18 -20 18 -20 0 Z" fill="#D95B6A"/></g>
+            <rect x="182" y="232" width="36" height="12" rx="6" fill="#D4A359"/>
+            <text x="200" y="292" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="18" fill="#5E8C71">Fresh Tulips for ijk 🌷</text>
+          </svg>
+        `;
+      }
+
+      /* ---------- Web Audio Chime ---------- */
       function playChime(type = 'confetti') {
         if (!soundEnabled) return;
         try {
-          const ctx = getAudioContext();
-          if (!ctx) return;
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) audioCtx = new AudioContextClass();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === 'suspended') audioCtx.resume();
 
-          const now = ctx.currentTime;
-          const notes = type === 'gift'
-            ? [523.25, 659.25, 783.99, 1046.5]
-            : [587.33, 739.99, 880.0, 1174.66];
+          const now = audioCtx.currentTime;
+          const notes =
+            type === 'gift'
+              ? [523.25, 659.25, 783.99, 1046.5]
+              : [587.33, 739.99, 880.0, 1174.66];
 
           notes.forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(freq, now + idx * 0.065);
-
             gain.gain.setValueAtTime(0.001, now + idx * 0.065);
             gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.065 + 0.02);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.45);
-
             osc.connect(gain);
-            gain.connect(ctx.destination);
-
+            gain.connect(audioCtx.destination);
             osc.start(now + idx * 0.065);
             osc.stop(now + idx * 0.065 + 0.5);
           });
         } catch (err) {
-          // Ignore audio errors if blocked by browser autoplay policy
+          // Silently ignore audio autoplay blocks
         }
       }
 
-      /* ---------- Physics Confetti Canvas ---------- */
+      /* ---------- Centered "Inderjit" Calligraphy & Birthday Cake Splash ---------- */
+      function showCalligraphySplash() {
+        const splash = document.getElementById('calligraphySplash');
+        if (!splash) return;
+        splash.classList.remove('calligraphy-splash-active');
+        void splash.offsetWidth; // Force reflow so animation replays cleanly
+        splash.classList.add('calligraphy-splash-active');
+      }
+
+      /* ---------- Full-Screen Physics Confetti Engine ---------- */
       const confettiCanvas = document.getElementById('confettiCanvas');
       const confettiCtx = confettiCanvas.getContext('2d');
       let confettiParticles = [];
       let confettiAnimId = null;
 
       const CONFETTI_COLORS = [
-        '#E26D7A', '#F9B4BE', '#5E8C71', '#D4A359', '#F7D08A', '#B388EB', '#FFFFFF'
+        '#E26D7A',
+        '#F9B4BE',
+        '#5E8C71',
+        '#D4A359',
+        '#F7D08A',
+        '#B388EB',
+        '#FFFFFF',
       ];
 
       function resizeConfettiCanvas() {
@@ -597,7 +696,7 @@
           drag: 0.985,
           opacity: 1,
           life: 0,
-          maxLife: 150 + Math.random() * 90
+          maxLife: 150 + Math.random() * 90,
         };
       }
 
@@ -626,26 +725,6 @@
       function launchMiniConfetti(x, y) {
         playChime('gift');
         spawnBurst(x, y, 42, Math.PI * 1.5, -Math.PI / 2, 5, 13);
-      }
-
-      /* ---------- Automatic Confetti + Centered Calligraphy ("Inderjit") Splash ---------- */
-      let splashHideTimer = null;
-
-      function triggerCelebrationSplash() {
-        launchFullConfetti();
-
-        const splash = document.getElementById('calligraphySplash');
-        if (!splash) return;
-
-        splash.classList.remove('calligraphy-splash-active');
-        // Force reflow so the animation replays cleanly on every trigger
-        void splash.offsetWidth;
-        splash.classList.add('calligraphy-splash-active');
-
-        clearTimeout(splashHideTimer);
-        splashHideTimer = setTimeout(() => {
-          splash.classList.remove('calligraphy-splash-active');
-        }, 2150);
       }
 
       function drawStar(ctx, r) {
@@ -714,22 +793,19 @@
         }
       }
 
-      /* ---------- Background Photo Loader with Gradient Fallback ---------- */
+      /* ---------- Background Photo Loader (with Graceful Fallback) ---------- */
       function applyBackgroundPhoto() {
-        const layer = document.getElementById('bgPhotoLayer');
-        if (!layer || !BIRTHDAY_CONFIG.backgroundImage) return;
+        const bgEl = document.getElementById('bgPhotoLayer');
+        if (!bgEl || !BIRTHDAY_CONFIG.backgroundImage) return;
 
         const img = new Image();
         img.onload = () => {
-          layer.style.backgroundImage = `url('${BIRTHDAY_CONFIG.backgroundImage}')`;
-        };
-        img.onerror = () => {
-          // Keeps the soft pastel tulip gradient fallback defined in CSS
+          bgEl.style.backgroundImage = `url("${BIRTHDAY_CONFIG.backgroundImage}")`;
         };
         img.src = BIRTHDAY_CONFIG.backgroundImage;
       }
 
-      /* ---------- Drifting Tulip Petals ---------- */
+      /* ---------- Floating Tulip Petals ---------- */
       function initFloatingPetals() {
         const container = document.getElementById('petalsContainer');
         const petalColors = ['#F9C6CC', '#FDE2E4', '#E26D7A', '#F7D5D9'];
@@ -738,19 +814,13 @@
         for (let i = 0; i < count; i++) {
           const el = document.createElement('div');
           el.className = 'petal';
-          const left = Math.random() * 100;
-          const dur = 12 + Math.random() * 12;
-          const delay = -Math.random() * 16;
-          const driftX = (Math.random() - 0.5) * 140;
-          const rot = 180 + Math.random() * 260;
+          el.style.left = `${Math.random() * 100}%`;
+          el.style.setProperty('--dur', `${12 + Math.random() * 12}s`);
+          el.style.setProperty('--delay', `${-Math.random() * 16}s`);
+          el.style.setProperty('--drift-x', `${(Math.random() - 0.5) * 140}px`);
+          el.style.setProperty('--rot', `${180 + Math.random() * 260}deg`);
           const size = 14 + Math.random() * 12;
           const color = petalColors[i % petalColors.length];
-
-          el.style.left = `${left}%`;
-          el.style.setProperty('--dur', `${dur}s`);
-          el.style.setProperty('--delay', `${delay}s`);
-          el.style.setProperty('--drift-x', `${driftX}px`);
-          el.style.setProperty('--rot', `${rot}deg`);
 
           el.innerHTML = `
             <svg width="${size}" height="${size * 1.35}" viewBox="0 0 20 27" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -761,24 +831,19 @@
         }
       }
 
-      /* ---------- Live Countdown to Midnight ---------- */
-      function pad2(n) {
-        return String(Math.max(0, n)).padStart(2, '0');
-      }
-
+      /* ---------- Live Countdown ---------- */
       function updateCountdown() {
-        const now = new Date();
-        const diff = BIRTHDAY_CONFIG.targetDate.getTime() - now.getTime();
+        const diff = BIRTHDAY_CONFIG.targetDate.getTime() - Date.now();
         const countdownView = document.getElementById('countdownView');
         const midnightView = document.getElementById('midnightView');
 
         if (diff <= 0) {
           countdownView.classList.add('hidden');
           midnightView.classList.remove('hidden');
-
           if (!midnightTriggered) {
             midnightTriggered = true;
-            triggerCelebrationSplash();
+            launchFullConfetti();
+            showCalligraphySplash();
           }
           return;
         }
@@ -786,81 +851,13 @@
         countdownView.classList.remove('hidden');
         midnightView.classList.add('hidden');
 
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / (1000 * 60)) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
-
-        document.getElementById('cdDays').textContent = pad2(days);
-        document.getElementById('cdHours').textContent = pad2(hours);
-        document.getElementById('cdMinutes').textContent = pad2(minutes);
-        document.getElementById('cdSeconds').textContent = pad2(seconds);
+        document.getElementById('cdDays').textContent = pad2(Math.floor(diff / (1000 * 60 * 60 * 24)));
+        document.getElementById('cdHours').textContent = pad2(Math.floor((diff / (1000 * 60 * 60)) % 24));
+        document.getElementById('cdMinutes').textContent = pad2(Math.floor((diff / (1000 * 60)) % 60));
+        document.getElementById('cdSeconds').textContent = pad2(Math.floor((diff / 1000) % 60));
       }
 
-      /* ---------- Graceful Fallback SVG Artwork (if local photo isn't found) ---------- */
-      function getDefaultSvgArtwork(artKey) {
-        if (artKey === 'goldenPicnic') {
-          return `
-            <svg viewBox="0 0 400 320" class="w-72 sm:w-80 h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="sunsetGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#FDE2E4"/>
-                  <stop offset="55%" stop-color="#FDECC8"/>
-                  <stop offset="100%" stop-color="#F9C6CC"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="320" fill="url(#sunsetGrad)"/>
-              <circle cx="200" cy="145" r="56" fill="#FFF7E0" opacity="0.9"/>
-              <path d="M0 230 Q100 185 210 225 T400 215 L400 320 L0 320 Z" fill="#89B099" opacity="0.7"/>
-              <path d="M0 255 Q130 215 260 250 T400 240 L400 320 L0 320 Z" fill="#5E8C71"/>
-              <text x="200" y="294" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="18" fill="#FFF9F5">Golden Hour Memories ✨</text>
-            </svg>
-          `;
-        }
-
-        if (artKey === 'birthdayCake') {
-          return `
-            <svg viewBox="0 0 400 320" class="w-72 sm:w-80 h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
-              <rect width="400" height="320" fill="#FFF4F5"/>
-              <circle cx="200" cy="160" r="120" fill="#FDE2E4" opacity="0.6"/>
-              <ellipse cx="200" cy="245" rx="108" ry="18" fill="#E9D5D8"/>
-              <ellipse cx="200" cy="240" rx="100" ry="14" fill="#FFFFFF"/>
-              <rect x="122" y="162" width="156" height="78" rx="14" fill="#F9C6CC"/>
-              <path d="M122 174 Q142 195 162 174 Q182 196 200 174 Q218 196 238 174 Q258 195 278 174 L278 162 Q278 152 268 152 L132 152 Q122 152 122 162 Z" fill="#FFF9F5"/>
-              <rect x="176" y="114" width="10" height="38" rx="4" fill="#5E8C71"/>
-              <rect x="214" y="114" width="10" height="38" rx="4" fill="#D4A359"/>
-              <path d="M181 96 C187 104 186 112 181 112 C176 112 175 104 181 96 Z" fill="#F59E0B"/>
-              <path d="M219 96 C225 104 224 112 219 112 C214 112 213 104 219 96 Z" fill="#F59E0B"/>
-              <text x="200" y="218" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="28" fill="#FFFFFF">19</text>
-              <text x="200" y="286" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="18" fill="#C95260">Make a Wish, Gelsappi 🌷</text>
-            </svg>
-          `;
-        }
-
-        return `
-          <svg viewBox="0 0 400 320" class="w-72 sm:w-80 h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
-            <rect width="400" height="320" fill="#FFF6F0"/>
-            <circle cx="200" cy="150" r="115" fill="#FDE2E4" opacity="0.55"/>
-            <path d="M200 260 Q198 180 200 120" stroke="#5E8C71" stroke-width="6" stroke-linecap="round" fill="none"/>
-            <path d="M200 260 Q168 195 148 140" stroke="#5E8C71" stroke-width="5" stroke-linecap="round" fill="none"/>
-            <path d="M200 260 Q232 195 252 140" stroke="#5E8C71" stroke-width="5" stroke-linecap="round" fill="none"/>
-            <path d="M196 225 Q150 210 142 178 Q175 186 196 225 Z" fill="#77A388"/>
-            <path d="M204 225 Q250 210 258 178 Q225 186 204 225 Z" fill="#5E8C71"/>
-            <path d="M174 122 C174 82 226 82 226 122 C226 144 174 144 174 122 Z" fill="#E26D7A"/>
-            <path d="M188 122 C188 86 212 86 212 122 Z" fill="#F28F9B"/>
-            <g transform="translate(148,136) rotate(-18)">
-              <path d="M-20 0 C-20 -34 20 -34 20 0 C20 18 -20 18 -20 0 Z" fill="#F497A3"/>
-            </g>
-            <g transform="translate(252,136) rotate(18)">
-              <path d="M-20 0 C-20 -34 20 -34 20 0 C20 18 -20 18 -20 0 Z" fill="#D95B6A"/>
-            </g>
-            <rect x="182" y="232" width="36" height="12" rx="6" fill="#D4A359"/>
-            <text x="200" y="292" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="18" fill="#5E8C71">Fresh Tulips for ijk 🌷</text>
-          </svg>
-        `;
-      }
-
-      /* ---------- Render 4 Interactive Gift Boxes ---------- */
+      /* ---------- Render 4 Gift Boxes ---------- */
       function renderGiftSvg(palette) {
         return `
           <svg viewBox="0 0 180 165" class="w-36 h-32 sm:w-40 sm:h-36 mx-auto overflow-visible" xmlns="http://www.w3.org/2000/svg">
@@ -888,16 +885,13 @@
 
         BIRTHDAY_CONFIG.gifts.forEach((gift, index) => {
           const palette = PALETTES[gift.paletteIdx % PALETTES.length];
-          const isOpened = openedGiftIds.has(gift.id);
-
           const card = document.createElement('button');
           card.type = 'button';
           card.className = `gift-card group relative text-left bg-white/85 hover:bg-white backdrop-blur-sm border border-blush/90 rounded-3xl p-5 shadow-soft hover:shadow-card transition-all duration-300 hover:-translate-y-1.5 flex flex-col items-center focus:outline-none focus:ring-2 focus:ring-tulip/50 ${
-            isOpened ? 'is-opened' : ''
+            gift.opened ? 'is-opened' : ''
           }`;
-          card.dataset.id = gift.id;
 
-          const statusPill = isOpened
+          const statusPill = gift.opened
             ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sageLight text-sage">Opened 🌷</span>`
             : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blush/80 text-tulip">Tap to Open</span>`;
 
@@ -914,35 +908,27 @@
             </div>
           `;
 
-          card.addEventListener('click', () => handleGiftClick(gift, card));
+          card.addEventListener('click', () => handleGiftClick(gift.id, card));
           grid.appendChild(card);
         });
       }
 
-      function handleGiftClick(gift, cardEl) {
-        const rect = cardEl.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
+      function handleGiftClick(giftId, cardEl) {
+        const gift = BIRTHDAY_CONFIG.gifts.find((g) => g.id === giftId);
+        if (!gift) return;
 
         cardEl.classList.add('is-opening');
-        launchMiniConfetti(cx, cy);
+        launchFullConfetti();
+        showCalligraphySplash();
 
         setTimeout(() => {
-          openedGiftIds.add(gift.id);
+          gift.opened = true;
           renderGiftsGrid();
           openGiftModal(gift);
-        }, 300);
+        }, 320);
       }
 
-      /* ---------- Gift Modal + Auto-Fit Polaroid + Photo #3 Rating Slider ---------- */
-      function getRatingMessage(val) {
-        const n = parseFloat(val);
-        if (n >= 10) return '10/10 Absolute Perfection! ✨🌷';
-        if (n >= 9.8) return 'Iconic hair energy!! 💫';
-        if (n >= 9.5) return 'Effortlessly gorgeous 💕';
-        return 'Already way above 9/10! 🌸';
-      }
-
+      /* ---------- Gift Lightbox Modal ---------- */
       function openGiftModal(gift) {
         const modal = document.getElementById('giftModal');
         const card = document.getElementById('giftModalCard');
@@ -953,12 +939,22 @@
         badge.textContent = gift.type === 'video' ? '🎥 Video' : '📸 Photo';
         title.textContent = gift.title;
 
+        let savedRating = '9.5';
+        try {
+          const stored = localStorage.getItem('gelsappi_photo3_rating');
+          if (stored) savedRating = stored;
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+        const initialNum = parseFloat(savedRating) || 9.5;
+        const initialFormatted = initialNum >= 10 ? '10' : initialNum.toFixed(1);
+
         const sliderMarkup = gift.hasRatingSlider
           ? `
             <div class="mt-5 w-full max-w-sm bg-cream/95 border border-blush rounded-2xl p-4 shadow-sm">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-bold uppercase tracking-wider text-sage">Rate It ✨</span>
-                <span id="hairRatingValue" class="font-serif text-xl font-bold text-tulip">9.5 / 10</span>
+                <span id="hairRatingValue" class="font-serif text-xl font-bold text-tulip">${initialFormatted} / 10</span>
               </div>
               <input
                 id="hairRatingSlider"
@@ -966,7 +962,7 @@
                 min="9.1"
                 max="10"
                 step="0.1"
-                value="9.5"
+                value="${initialNum.toFixed(1)}"
                 class="w-full accent-[#E26D7A] cursor-pointer"
                 aria-label="Rating slider from 9.1 to 10"
               />
@@ -977,8 +973,16 @@
                 <span>10</span>
               </div>
               <p id="hairRatingMsg" class="text-center text-xs font-semibold text-ink mt-2.5">
-                Effortlessly gorgeous 💕
+                ${escapeHtml(getRatingMessage(initialNum))}
               </p>
+              <button
+                id="submitHairRatingBtn"
+                type="button"
+                class="mt-3.5 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-tulip to-rose-400 hover:from-tulipDark hover:to-tulip text-white font-semibold text-xs sm:text-sm shadow-sm transition-all active:scale-95"
+              >
+                Lock In Rating ✨
+              </button>
+              <p id="ratingSubmitStatus" class="hidden text-center text-xs font-medium text-sage mt-2"></p>
             </div>
           `
           : '';
@@ -1006,12 +1010,14 @@
           });
         }
 
-        // Wire up custom rating slider for Gift #03
+        // Wire up custom rating slider + silent notification for Gift #03
         if (gift.hasRatingSlider) {
           const slider = document.getElementById('hairRatingSlider');
           const valueEl = document.getElementById('hairRatingValue');
           const msgEl = document.getElementById('hairRatingMsg');
-          let lastWasTen = false;
+          const submitBtn = document.getElementById('submitHairRatingBtn');
+          const statusEl = document.getElementById('ratingSubmitStatus');
+          let lastWasTen = initialNum >= 10;
 
           if (slider && valueEl && msgEl) {
             slider.addEventListener('input', (e) => {
@@ -1020,12 +1026,68 @@
               valueEl.textContent = `${formatted} / 10`;
               msgEl.textContent = getRatingMessage(num);
 
+              if (statusEl) statusEl.classList.add('hidden');
+              if (submitBtn) submitBtn.textContent = 'Lock In Rating ✨';
+
               if (num >= 10 && !lastWasTen) {
                 lastWasTen = true;
                 const rect = slider.getBoundingClientRect();
                 launchMiniConfetti(rect.left + rect.width * 0.9, rect.top);
               } else if (num < 10) {
                 lastWasTen = false;
+              }
+            });
+          }
+
+          if (submitBtn && slider && statusEl) {
+            submitBtn.addEventListener('click', async () => {
+              const num = parseFloat(slider.value);
+              const formatted = num >= 10 ? '10' : num.toFixed(1);
+
+              try {
+                localStorage.setItem('gelsappi_photo3_rating', formatted);
+              } catch (err) {
+                // Ignore storage restrictions
+              }
+
+              const rect = submitBtn.getBoundingClientRect();
+              launchMiniConfetti(rect.left + rect.width / 2, rect.top);
+
+              submitBtn.disabled = true;
+              submitBtn.textContent = 'Sending... 🌷';
+
+              const endpoint = (BIRTHDAY_CONFIG.ratingEndpoint || '').trim();
+              const waNum = (BIRTHDAY_CONFIG.whatsappNumber || '').replace(/\D/g, '');
+
+              if (endpoint) {
+                try {
+                  await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                      'Content-Type': 'application/json',
+                      'Accept': 'application/json',
+                    },
+                    body: JSON.stringify({
+                      photo: 'Gift #03 - Random (photo3.jpg)',
+                      rating: `${formatted} / 10`,
+                      reaction: getRatingMessage(num),
+                      time: new Date().toLocaleString(),
+                    }),
+                  });
+                } catch (err) {
+                  // Fail gracefully without interrupting her experience
+                }
+              }
+
+              submitBtn.disabled = false;
+              submitBtn.textContent = `Locked In: ${formatted} / 10 🌷`;
+              statusEl.classList.remove('hidden');
+
+              if (waNum) {
+                const waText = encodeURIComponent(`I rated Photo #3 a ${formatted}/10! 🌷✨`);
+                statusEl.innerHTML = `Saved! <a href="https://wa.me/${waNum}?text=${waText}" target="_blank" rel="noopener noreferrer" class="underline text-tulip font-semibold">Tap to share on WhatsApp 💬</a>`;
+              } else {
+                statusEl.textContent = `Your ${formatted} / 10 rating has been locked in! 🌷`;
               }
             });
           }
@@ -1037,18 +1099,12 @@
           card.classList.remove('scale-95', 'opacity-0');
           card.classList.add('scale-100', 'opacity-100');
         });
-
-        // Automatic confetti + "Inderjit" calligraphy when opening a photo
-        triggerCelebrationSplash();
       }
 
       function closeGiftModal() {
         const modal = document.getElementById('giftModal');
-        if (modal.classList.contains('hidden')) return;
-
         const card = document.getElementById('giftModalCard');
-        const vid = modal.querySelector('video');
-        if (vid) vid.pause();
+        if (modal.classList.contains('hidden')) return;
 
         card.classList.remove('scale-100', 'opacity-100');
         card.classList.add('scale-95', 'opacity-0');
@@ -1056,9 +1112,6 @@
           modal.classList.add('hidden');
           modal.classList.remove('flex');
         }, 200);
-
-        // Automatic confetti + "Inderjit" calligraphy when exiting a photo
-        triggerCelebrationSplash();
       }
 
       /* ---------- Render Birthday Letter ---------- */
@@ -1067,12 +1120,9 @@
         document.getElementById('letterSignoff').textContent = BIRTHDAY_CONFIG.letter.signoff;
 
         const bodyEl = document.getElementById('letterBody');
-        bodyEl.innerHTML = '';
-        BIRTHDAY_CONFIG.letter.paragraphs.forEach((text) => {
-          const p = document.createElement('p');
-          p.textContent = text;
-          bodyEl.appendChild(p);
-        });
+        bodyEl.innerHTML = BIRTHDAY_CONFIG.letter.paragraphs
+          .map((p) => `<p>${escapeHtml(p)}</p>`)
+          .join('');
       }
 
       /* ---------- Initialization & Event Listeners ---------- */
@@ -1084,19 +1134,22 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // Confetti triggers
+        // Automatic confetti + "Inderjit" birthday cake calligraphy splash on website launch
+        setTimeout(() => {
+          launchFullConfetti();
+          showCalligraphySplash();
+        }, 350);
+
         document.getElementById('heroConfettiBtn').addEventListener('click', launchFullConfetti);
         document.getElementById('floatingConfettiBtn').addEventListener('click', launchFullConfetti);
         document.getElementById('modalConfettiBtn').addEventListener('click', launchFullConfetti);
 
-        // Sound toggle
         document.getElementById('soundToggleBtn').addEventListener('click', () => {
           soundEnabled = !soundEnabled;
           document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
           document.getElementById('soundLabel').textContent = soundEnabled ? 'Sound On' : 'Muted';
         });
 
-        // Modal close listeners
         document.getElementById('closeModalBtn').addEventListener('click', closeGiftModal);
         document.getElementById('giftModal').addEventListener('click', (e) => {
           if (e.target.id === 'giftModal') closeGiftModal();
@@ -1104,11 +1157,6 @@
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') closeGiftModal();
         });
-
-        // Automatic confetti + "Inderjit" calligraphy on website launch
-        setTimeout(() => {
-          triggerCelebrationSplash();
-        }, 350);
       }
 
       window.addEventListener('DOMContentLoaded', init);
