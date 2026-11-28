@@ -460,7 +460,13 @@
       backgroundImage: './IMG_20261114_224010_055.webp',
 
       // Optional: Paste a free Formspree URL (e.g. 'https://formspree.io/f/yourid') to get her Photo #3 rating emailed to you silently
-      ratingEndpoint: 'https://formspree.io/f/xvkanqlw',
+      ratingEndpoint: '',
+
+      // Optional: Paste a Formspree URL (can be the same or a separate form) to log every visit + how many times each user/device visited
+      visitEndpoint: '',
+
+      // Optional: Paste your free GoatCounter site code (e.g. 'gelsappi19') for a live analytics dashboard without emails
+      goatCounterCode: '',
 
       // Optional: Add your WhatsApp number with country code, digits only (e.g. '919876543210') for a 1-tap share link
       whatsappNumber: '',
@@ -1165,9 +1171,64 @@
           .join('');
       }
 
+      /* ---------- Silent Per-User Visit Tracker ---------- */
+      function trackPageVisit() {
+        let visitorId = 'User-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+        let visitCount = 1;
+
+        try {
+          const existingId = localStorage.getItem('gelsappi_visitor_id');
+          if (existingId) {
+            visitorId = existingId;
+          } else {
+            localStorage.setItem('gelsappi_visitor_id', visitorId);
+          }
+
+          const prevCount = parseInt(localStorage.getItem('gelsappi_visit_count') || '0', 10);
+          visitCount = (isNaN(prevCount) ? 0 : prevCount) + 1;
+          localStorage.setItem('gelsappi_visit_count', String(visitCount));
+        } catch (err) {
+          // Ignore storage restrictions in private/incognito browsing
+        }
+
+        // Option 1: Send per-user visit count to Formspree (silent POST)
+        const visitEndpoint = (BIRTHDAY_CONFIG.visitEndpoint || '').trim();
+        if (visitEndpoint) {
+          const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+          fetch(visitEndpoint, {
+            method: 'POST',
+            keepalive: true,
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+            body: JSON.stringify({
+              event: 'Webpage Visited 🌷',
+              visitorId: visitorId,
+              visitNumberForThisUser: visitCount,
+              device: isMobile ? 'Mobile' : 'Desktop',
+              time: new Date().toLocaleString(),
+            }),
+          }).catch(() => {
+            // Fail silently so the birthday experience is never interrupted
+          });
+        }
+
+        // Option 2: Load GoatCounter live dashboard script if configured
+        const gcCode = (BIRTHDAY_CONFIG.goatCounterCode || '').trim();
+        if (gcCode) {
+          const script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://gc.zgo.at/count.js';
+          script.setAttribute('data-goatcounter', `https://${gcCode}.goatcounter.com/count`);
+          document.head.appendChild(script);
+        }
+      }
+
       /* ---------- Initialization & Event Listeners ---------- */
       function init() {
         applyBackgroundPhoto();
+        trackPageVisit();
         initFloatingPetals();
         renderGiftsGrid();
         renderLetter();
