@@ -1214,13 +1214,24 @@
           });
         }
 
-        // Option 2: Load GoatCounter live dashboard script if configured
+        // Option 2: Load GoatCounter live dashboard + log each user's repeat visit count
         const gcCode = (BIRTHDAY_CONFIG.goatCounterCode || '').trim();
         if (gcCode) {
           const script = document.createElement('script');
           script.async = true;
           script.src = 'https://gc.zgo.at/count.js';
           script.setAttribute('data-goatcounter', `https://${gcCode}.goatcounter.com/count`);
+          script.onload = () => {
+            setTimeout(() => {
+              if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+                window.goatcounter.count({
+                  path: `user/${visitorId}/visit-${visitCount}`,
+                  title: `${visitorId} — Visit #${visitCount}`,
+                  event: true,
+                });
+              }
+            }, 500);
+          };
           document.head.appendChild(script);
         }
       }
